@@ -2,41 +2,62 @@
  * Portfolio Projects Dataset (11 Projects per PRD Section 4A)
  * NDA Guardrail (PRD 4B): Corporate internship projects omit company logos,
  * internal security vendor/system names, and unrounded internal work-hour figures.
+ *
+ * ============================================================================
+ * TEMPLATE CARA MEMASUKKAN / MENGGANTI FOTO PROYEK:
+ * Cukup isi properti `image` di bawah dengan link (URL) atau path lokal,
+ * lalu isi `imageAlt` dengan deskripsi singkat gambar.
+ *
+ * Contoh memakai path lokal (simpan gambar di folder assets/projects/):
+ *   image: "assets/projects/telco-churn.png",
+ *   imageAlt: "Dashboard Power BI analisis churn pelanggan Telco",
+ *
+ * Contoh memakai hyperlink eksternal (Imgur / GitHub / Google Drive direct link):
+ *   image: "https://example.com/screenshot-project.png",
+ *   imageAlt: "Tampilan aplikasi web manajemen operasional",
+ *
+ * Jika dikosongkan (""), tampilan otomatis memakai visual placeholder.
+ * Rekomendasi ukuran foto: 1920 x 1080 px (rasio 16:9, Full HD landscape).
+ * ============================================================================
  */
 window.PROJECTS_DATA = [
   {
-    id: "telco-churn",
-    title: "Telco Customer Churn & Retention Analysis",
+    id: "kimia-farma-business-performance",
+    title: "Kimia Farma Business Performance Analysis",
     featured: true,
     categories: ["Data Analysis"],
     awardBadge: "",
-    year: "2026",
+    year: "2025",
     role: "Data Analyst",
+    image: "images_porto/kimiafarmadashboard.png",
+    imageAlt: "Kimia Farma Looker Studio dashboard preview",
     summary:
-      "Analyzed 7,043 customer accounts with a 26.54% churn rate to isolate contract, tenure, and billing churn drivers. Built an interactive Power BI dashboard with DAX retention metrics to prioritize high-risk cohorts.",
-    techStack: ["SQL", "Microsoft Excel", "Power BI (DAX)"],
-    visualHighlight: "26.54% Churn Rate",
-    visualCaption: "7,043 customer accounts segmented by contract type, tenure, and monthly charges.",
+      "Evaluated multi-year pharmaceutical sales, branch ratings, and net profit margins using BigQuery SQL and Looker Studio. Surfaced regional revenue concentration and branch performance gaps for executive reporting.",
+    techStack: ["SQL (BigQuery)", "Looker Studio", "Data Modeling"],
+    visualHighlight: "BigQuery + Looker Studio",
+    visualCaption: "Multi-year revenue, gross margin tiering, and regional branch performance analysis.",
     ndaProtected: false,
     caseStudy: {
       problem:
-        "A telecom subscription dataset of 7,043 customer accounts showed a 26.54% overall churn rate without clear visibility into which service tiers, contract lengths, or payment behaviors drove cancellations.",
+        "Transaction, inventory, product, and branch tables were stored separately, making it difficult to evaluate net profit margins and branch rating vs. transaction rating gaps across provinces.",
       approach:
-        "Cleaned and validated raw account records in SQL and Excel, engineered tenure and service-bundle cohorts, and wrote DAX measures in Power BI to compare churn rates across contract types and monthly charge bands.",
+        "Joined four source tables in Google BigQuery to construct an analysis table with tiered gross profit percentage rules, then built an interactive Looker Studio dashboard with year and province filters.",
       artifacts:
-        "SQL cohort queries, cleaned Excel workbook, and a multi-view Power BI retention dashboard highlighting month-to-month risk segments and revenue at risk.",
+        "BigQuery SQL transformation scripts, analytical summary dataset, and an executive Looker Studio performance dashboard.",
       impact:
-        "Identified month-to-month contracts and early-tenure accounts as primary churn drivers, giving retention teams concrete target segments for contract-upgrade offers."
+        "Provided a single view of top-performing provinces, branch rating anomalies, and revenue trends to support regional sales prioritization."
     }
   },
   {
     id: "ops-productivity-tools",
     title: "Ops and Productivity Management Tools",
     featured: true,
-    categories: ["System & Web"],
+    categories: ["Software Development"],
     awardBadge: "",
     year: "2026",
     role: "IT Business & System Analyst",
+    image: "images_porto/Optimus.png",
+    imageAlt: "Confidential project visual withheld under NDA for Ops and Productivity Management Tools",
     summary:
       "Authored the Product Requirements Document and guided Agile delivery for an internal web application covering automated FTE calculation and multi-tier approvals. Executed manual functional and edge-case QA prior to user sign-off.",
     techStack: ["PRD / Agile", "Python (Flask)", "SQLAlchemy", "Manual QA"],
@@ -58,13 +79,15 @@ window.PROJECTS_DATA = [
     id: "sentinel-network-monitoring",
     title: "SENTINEL: Network Monitoring & Compliance Proposal",
     featured: true,
-    categories: ["Business Plan", "UI/UX"],
+    categories: ["System Analyst"],
     awardBadge: "",
     year: "2026",
     role: "System Analyst & UI Prototyper",
+    image: "images_porto/Sentinel.png",
+    imageAlt: "Confidential project visual withheld under NDA for SENTINEL Network Monitoring Proposal",
     summary:
       "Proposed an Event-Driven Monitoring workflow and UI prototype to replace repetitive 3-hour manual verification checklists with automated anomaly alerts. Benchmarked four solution options projecting ~600 hours/month in manual effort savings.",
-    techStack: ["Business Process Modeling", "Figma", "Cost-Benefit Analysis"],
+    techStack: ["Business Process Modeling", "Cost-Benefit Analysis"],
     visualHighlight: "~600 Hours / Month",
     visualCaption: "Projected manual verification savings with >95% reduction in routine checklist checks.",
     ndaProtected: true,
@@ -80,28 +103,30 @@ window.PROJECTS_DATA = [
     }
   },
   {
-    id: "kimia-farma-business-performance",
-    title: "Kimia Farma Business Performance Analysis",
+    id: "telco-churn",
+    title: "Telco Customer Churn & Retention Analysis",
     featured: false,
     categories: ["Data Analysis"],
     awardBadge: "",
-    year: "2025",
+    year: "2026",
     role: "Data Analyst",
+    image: "images_porto/Telcochurnanalyst.png",
+    imageAlt: "Telco Customer Churn & Retention Analysis dashboard preview",
     summary:
-      "Evaluated multi-year pharmaceutical sales, branch ratings, and net profit margins using BigQuery SQL and Looker Studio. Surfaced regional revenue concentration and branch performance gaps for executive reporting.",
-    techStack: ["SQL (BigQuery)", "Looker Studio", "Data Modeling"],
-    visualHighlight: "BigQuery + Looker Studio",
-    visualCaption: "Multi-year revenue, gross margin tiering, and regional branch performance analysis.",
+      "Analyzed 7,043 customer accounts with a 26.54% churn rate to isolate contract, tenure, and billing churn drivers. Built an interactive Power BI dashboard with DAX retention metrics to prioritize high-risk cohorts.",
+    techStack: ["SQL", "Microsoft Excel", "Power BI (DAX)"],
+    visualHighlight: "26.54% Churn Rate",
+    visualCaption: "7,043 customer accounts segmented by contract type, tenure, and monthly charges.",
     ndaProtected: false,
     caseStudy: {
       problem:
-        "Transaction, inventory, product, and branch tables were stored separately, making it difficult to evaluate net profit margins and branch rating vs. transaction rating gaps across provinces.",
+        "A telecom subscription dataset of 7,043 customer accounts showed a 26.54% overall churn rate without clear visibility into which service tiers, contract lengths, or payment behaviors drove cancellations.",
       approach:
-        "Joined four source tables in Google BigQuery to construct an analysis table with tiered gross profit percentage rules, then built an interactive Looker Studio dashboard with year and province filters.",
+        "Cleaned and validated raw account records in SQL and Excel, engineered tenure and service-bundle cohorts, and wrote DAX measures in Power BI to compare churn rates across contract types and monthly charge bands.",
       artifacts:
-        "BigQuery SQL transformation scripts, analytical summary dataset, and an executive Looker Studio performance dashboard.",
+        "SQL cohort queries, cleaned Excel workbook, and a multi-view Power BI retention dashboard highlighting month-to-month risk segments and revenue at risk.",
       impact:
-        "Provided a single view of top-performing provinces, branch rating anomalies, and revenue trends to support regional sales prioritization."
+        "Identified month-to-month contracts and early-tenure accounts as primary churn drivers, giving retention teams concrete target segments for contract-upgrade offers."
     }
   },
   {
@@ -112,6 +137,8 @@ window.PROJECTS_DATA = [
     awardBadge: "",
     year: "2026",
     role: "Data & Operations Analyst",
+    image: "images_porto/confidential-nda.png",
+    imageAlt: "Confidential project visual withheld under NDA for OTAA Dynamic FTE Monitoring Dashboard",
     summary:
       "Cleaned and reconciled 5 employee datasets (10,000+ records each) in Microsoft Excel to fix headcount, transfer, and exit discrepancies. Delivered a refreshable FTE monitoring dashboard for monthly management reviews.",
     techStack: ["Microsoft Excel", "Power Query", "XLOOKUP", "Pivot Tables"],
@@ -129,39 +156,43 @@ window.PROJECTS_DATA = [
         "Eliminated repetitive manual report rebuilding and gave management consistent monthly visibility into workforce capacity and allocation."
     }
   },
-  {
-    id: "slim-document-import-module",
-    title: "SLIM Internal Web Application: Document Import Module",
-    featured: false,
-    categories: ["System & Web"],
-    awardBadge: "",
-    year: "2026",
-    role: "System Analyst & QA Tester",
-    summary:
-      "Gathered operational requirements and mapped MySQL table schemas to specify an incremental document import module for SLA documentation workflows. Executed functional and backend database validation testing.",
-    techStack: ["Requirements Gathering", "MySQL", "PHP (CodeIgniter 3)", "UAT / QA"],
-    visualHighlight: "SLA Import Workflow",
-    visualCaption: "Incremental document upload specification and MySQL backend persistence validation.",
-    ndaProtected: true,
-    caseStudy: {
-      problem:
-        "Operational teams updated Service Level Agreement (SLA) documentation manually, leading to duplicate entries and validation errors when importing batch records.",
-      approach:
-        "Interviewed operational users, mapped existing MySQL schema constraints, specified incremental import validation rules, and executed end-to-end functional plus database persistence tests.",
-      artifacts:
-        "Functional specification document, database field-mapping sheet, and QA test execution log verifying MySQL persistence.",
-      impact:
-        "Streamlined SLA documentation updates while ensuring business-rule compliance and accurate data persistence in MySQL."
-    }
-  },
+  // {
+  //   id: "slim-document-import-module",
+  //   title: "SLIM Internal Web Application: Document Import Module",
+  //   featured: false,
+  //   categories: ["System & Web"],
+  //   awardBadge: "",
+  //   year: "2026",
+  //   role: "System Analyst & QA Tester",
+  //   image: "assets/projects/confidential-nda.png",
+  //   imageAlt: "Confidential project visual withheld under NDA for SLIM Document Import Module",
+  //   summary:
+  //     "Gathered operational requirements and mapped MySQL table schemas to specify an incremental document import module for SLA documentation workflows. Executed functional and backend database validation testing.",
+  //   techStack: ["Requirements Gathering", "MySQL", "PHP (CodeIgniter 3)", "UAT / QA"],
+  //   visualHighlight: "SLA Import Workflow",
+  //   visualCaption: "Incremental document upload specification and MySQL backend persistence validation.",
+  //   ndaProtected: true,
+  //   caseStudy: {
+  //     problem:
+  //       "Operational teams updated Service Level Agreement (SLA) documentation manually, leading to duplicate entries and validation errors when importing batch records.",
+  //     approach:
+  //       "Interviewed operational users, mapped existing MySQL schema constraints, specified incremental import validation rules, and executed end-to-end functional plus database persistence tests.",
+  //     artifacts:
+  //       "Functional specification document, database field-mapping sheet, and QA test execution log verifying MySQL persistence.",
+  //     impact:
+  //       "Streamlined SLA documentation updates while ensuring business-rule compliance and accurate data persistence in MySQL."
+  //   }
+  // },
   {
     id: "youth-microfound-business-plan",
-    title: "Youth Microfound National Business Plan",
+    title: "Andalan",
     featured: false,
     categories: ["Business Plan"],
     awardBadge: "Best Execution Confidence",
     year: "2026",
     role: "Business & Financial Strategist",
+    image: "images_porto/Andalan.png",
+    imageAlt: "Youth Microfound National Business Plan preview",
     summary:
       "Developed a national competition business plan covering market sizing, operational execution roadmap, and unit economics. Awarded Best Execution Confidence at the 2026 competition series.",
     techStack: ["Business Model Canvas", "Financial Modeling", "Pitch Deck"],
@@ -181,12 +212,14 @@ window.PROJECTS_DATA = [
   },
   {
     id: "shecodes-society-batch-3",
-    title: "SheCodes Society Batch 3 Project",
+    title: "SISTER - Women APP",
     featured: false,
     categories: ["Business Plan", "UI/UX"],
     awardBadge: "Group Winner",
     year: "2026",
     role: "Product & UI/UX Contributor",
+    image: "images_porto/sister.png",
+    imageAlt: "SheCodes Society Batch 3 prototype preview",
     summary:
       "Collaborated in the Digital Leadership Academy to define a user-centered digital product concept, user flows, and clickable Figma screens. Named Group Winner of SheCodes Society Batch 3 (2026).",
     techStack: ["Figma", "User Flow", "Product Strategy"],
@@ -206,12 +239,14 @@ window.PROJECTS_DATA = [
   },
   {
     id: "ericsson-hackathon-prototype",
-    title: "Ericsson Hackathon Solution Prototype",
+    title: "aGrow: Autonomous Precision Farming",
     featured: false,
-    categories: ["UI/UX", "Business Plan"],
+    categories: ["Software Development"],
     awardBadge: "Top 30 Finalist",
     year: "2025",
     role: "UI/UX & Business Analyst",
+    image: "images_porto/aGrow.png",
+    imageAlt: "Ericsson Hackathon Solution Prototype preview",
     summary:
       "Designed a rapid solution concept and interface prototype addressing connectivity-enabled operational challenges during the Ericsson Hackathon 2025. Selected as a Top 30 Finalist.",
     techStack: ["Figma", "Rapid Prototyping", "Solution Architecture"],
@@ -237,6 +272,8 @@ window.PROJECTS_DATA = [
     awardBadge: "Semifinalist",
     year: "2025",
     role: "Research & Concept Lead",
+    image: "",
+    imageAlt: "Samsung Solve for Tomorrow concept preview",
     summary:
       "Formulated a STEM-driven community impact proposal combining structured problem research, feasibility analysis, and implementation planning. Reached Semifinalist stage in Samsung Solve for Tomorrow 2025.",
     techStack: ["Design Thinking", "Problem Research", "Proposal Writing"],
@@ -262,6 +299,8 @@ window.PROJECTS_DATA = [
     awardBadge: "",
     year: "2025",
     role: "Machine Learning Learner",
+    image: "",
+    imageAlt: "IDCamp Machine Learning Capstone preview",
     summary:
       "Built an end-to-end Python data preprocessing and supervised machine learning workflow as part of the Dicoding IDCamp Data Analysis and Machine Learning certification track.",
     techStack: ["Python", "Pandas", "NumPy", "Scikit-Learn"],

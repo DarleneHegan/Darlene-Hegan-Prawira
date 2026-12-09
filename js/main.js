@@ -93,16 +93,15 @@
     });
   }
 
-  /* ---------- 3. Hero Rotating Headline with Pause Control (R-39) ---------- */
+  /* ---------- 3. Hero Rotating Headline ---------- */
   function initHeroRotator() {
     const el = document.querySelector("[data-role-rotator]");
-    const toggleBtn = document.querySelector("[data-rotator-toggle]");
     if (!el) return;
 
     const roles = [
       "Data Analyst",
       "IT Business & System Analyst",
-      "Aspiring AI & Software Builder"
+      "Aspiring AI & Software Developer"
     ];
 
     const prefersReduced =
@@ -110,18 +109,6 @@
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let currentIndex = 0;
-    let isPaused = prefersReduced;
-    let timerId = null;
-
-    function updateToggleLabel() {
-      if (!toggleBtn) return;
-      toggleBtn.textContent = isPaused ? "Play" : "Pause";
-      toggleBtn.setAttribute("aria-pressed", String(isPaused));
-      toggleBtn.setAttribute(
-        "aria-label",
-        isPaused ? "Resume rotating role titles" : "Pause rotating role titles"
-      );
-    }
 
     function step() {
       el.classList.add("is-switching");
@@ -132,36 +119,10 @@
       }, 220);
     }
 
-    function start() {
-      if (timerId) window.clearInterval(timerId);
-      timerId = window.setInterval(step, 2500);
-    }
-
-    function stop() {
-      if (timerId) {
-        window.clearInterval(timerId);
-        timerId = null;
-      }
-    }
-
     el.textContent = roles[0];
-    updateToggleLabel();
 
-    if (!isPaused) {
-      start();
-    }
-
-    if (toggleBtn) {
-      toggleBtn.addEventListener("click", function () {
-        isPaused = !isPaused;
-        updateToggleLabel();
-        if (isPaused) {
-          stop();
-        } else {
-          step();
-          start();
-        }
-      });
+    if (!prefersReduced) {
+      window.setInterval(step, 2500);
     }
   }
 
@@ -228,7 +189,162 @@
     });
   }
 
-  /* ---------- 5. Archive Page Multi-Tag Filter (projects.html) ---------- */
+  /* ---------- 4b. Contact Form Submission (mailto fallback) ---------- */
+  function initContactForm() {
+    const form = document.querySelector("[data-contact-form]");
+    const feedback = document.querySelector("[data-form-feedback]");
+    if (!form || !feedback) return;
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const nameInput = form.querySelector("#contact-name");
+      const emailInput = form.querySelector("#contact-email");
+      const messageInput = form.querySelector("#contact-message");
+
+      const name = nameInput ? nameInput.value.trim() : "";
+      const email = emailInput ? emailInput.value.trim() : "";
+      const message = messageInput ? messageInput.value.trim() : "";
+
+      if (!name || !email || !message) {
+        feedback.classList.add("form-feedback--error");
+        feedback.textContent = "Please fill in your name, email, and message.";
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        feedback.classList.add("form-feedback--error");
+        feedback.textContent = "Please enter a valid email address.";
+        return;
+      }
+
+      feedback.classList.remove("form-feedback--error");
+      feedback.textContent = "Opening your email client to send this message...";
+
+      const subject = encodeURIComponent("Portfolio Inquiry from " + name);
+      const body = encodeURIComponent(
+        "Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message
+      );
+      window.location.href =
+        "mailto:darlene.prawira@gmail.com?subject=" + subject + "&body=" + body;
+    });
+  }
+
+  /* ---------- 5. Featured Projects Renderer (index.html) ---------- */
+  function initFeaturedProjects() {
+    const container = document.querySelector("[data-featured-list]");
+    if (!container) return;
+
+    const projects = Array.isArray(window.PROJECTS_DATA) ? window.PROJECTS_DATA : null;
+
+    if (!projects) {
+      container.innerHTML =
+        '<div class="state-panel" role="alert">' +
+        '<h3 class="state-panel__title">Featured projects could not be loaded</h3>' +
+        '<p class="state-panel__desc">The dataset js/projects-data.js is unavailable. Reload the page to try again.</p>' +
+        "</div>";
+      return;
+    }
+
+    const featured = projects
+      .filter(function (item) {
+        return item.featured === true;
+      })
+      .slice(0, 3);
+
+    if (!featured.length) {
+      container.innerHTML =
+        '<div class="state-panel" role="status">' +
+        '<h3 class="state-panel__title">No featured projects selected</h3>' +
+        '<p class="state-panel__desc">Set featured: true on up to 3 projects in js/projects-data.js.</p>' +
+        "</div>";
+      return;
+    }
+
+    container.innerHTML = featured
+      .map(function (project) {
+        const categories = Array.isArray(project.categories) ? project.categories : [];
+        const categoryBadges =
+          categories.length > 1
+            ? '<div class="archive-card__tags">' +
+              categories
+                .map(function (cat) {
+                  return '<span class="tag-pill">' + escapeHTML(cat) + "</span>";
+                })
+                .join("") +
+              "</div>"
+            : '<span class="tag-pill">' + escapeHTML(categories[0] || "Project") + "</span>";
+
+        const visualContent = project.image
+          ? '<div class="project-visual-top">' +
+            categoryBadges +
+            "</div>" +
+            '<div class="project-visual-body project-visual-body--media">' +
+            '<img class="project-visual-img" src="' +
+            escapeHTML(project.image) +
+            '" alt="' +
+            escapeHTML(project.imageAlt || project.title) +
+            '" width="1920" height="1080" loading="lazy">' +
+            "</div>"
+          : '<div class="project-visual-top">' +
+            categoryBadges +
+            '<span class="placeholder-label">[PROJECT VISUAL PLACEHOLDER]</span>' +
+            "</div>" +
+            '<div class="project-visual-body">' +
+            '<p class="project-visual-metric">' +
+            escapeHTML(project.visualHighlight || "") +
+            "</p>" +
+            '<p class="project-visual-caption">' +
+            escapeHTML(project.visualCaption || "") +
+            "</p>" +
+            "</div>";
+
+        const techStackText = Array.isArray(project.techStack)
+          ? project.techStack.join(", ")
+          : "";
+
+        return (
+          '<article class="featured-row">' +
+          '<div class="project-visual-card">' +
+          visualContent +
+          "</div>" +
+          '<div class="project-content">' +
+          "<div>" +
+          '<h3 class="project-title">' +
+          escapeHTML(project.title) +
+          "</h3>" +
+          '<p class="project-summary">' +
+          escapeHTML(project.summary) +
+          "</p>" +
+          "</div>" +
+          '<div class="project-meta">' +
+          '<h4 class="project-meta__heading">Project Info</h4>' +
+          '<div class="project-meta__row">' +
+          '<span class="project-meta__label">Category</span>' +
+          '<span class="project-meta__value">' +
+          escapeHTML(categories.join(", ")) +
+          "</span>" +
+          "</div>" +
+          '<div class="project-meta__row">' +
+          '<span class="project-meta__label">Tech Stack</span>' +
+          '<span class="project-meta__value">' +
+          escapeHTML(techStackText) +
+          "</span>" +
+          "</div>" +
+          "</div>" +
+          "<div>" +
+          '<a class="btn-primary" href="project-detail.html?id=' +
+          encodeURIComponent(project.id) +
+          '"><span>View Project</span><span aria-hidden="true">&#8594;</span></a>' +
+          "</div>" +
+          "</div>" +
+          "</article>"
+        );
+      })
+      .join("");
+  }
+
+  /* ---------- 6. Archive Page Multi-Tag Filter (projects.html) ---------- */
   function initProjectsArchive() {
     const grid = document.querySelector("[data-archive-grid]");
     const countEl = document.querySelector("[data-filter-count]");
@@ -334,8 +450,19 @@
             })
             .join("");
 
+          const mediaHtml = project.image
+            ? '<div class="archive-card__media"><img src="' +
+              escapeHTML(project.image) +
+              '" alt="' +
+              escapeHTML(project.imageAlt || project.title) +
+              '" width="1920" height="1080" loading="lazy"></div>'
+            : '<div class="archive-card__media"><span class="archive-card__placeholder">[PROJECT VISUAL PLACEHOLDER] &middot; ' +
+              escapeHTML(project.visualHighlight) +
+              "</span></div>";
+
           return (
             '<article class="archive-card">' +
+            mediaHtml +
             '<div class="archive-card__tags">' +
             categoryPills +
             awardHtml +
@@ -349,9 +476,9 @@
             '<ul class="archive-card__stack" aria-label="Tech stack">' +
             stackHtml +
             "</ul>" +
-            '<div><a class="accent-link" href="project-detail.html?id=' +
+            '<div><a class="btn-primary" href="project-detail.html?id=' +
             encodeURIComponent(project.id) +
-            '">Read Case Study</a></div>' +
+            '"><span>View Project</span><span aria-hidden="true">&#8594;</span></a></div>' +
             "</article>"
           );
         })
@@ -429,6 +556,33 @@
       ? '<aside class="nda-note" aria-label="Confidentiality notice"><strong>NDA Notice:</strong> Corporate logos, internal security vendor names, and unrounded internal work-hour figures are omitted to comply with confidentiality guidelines.</aside>'
       : "";
 
+    const detailVisualHtml = project.image
+      ? '<section class="detail-visual" aria-label="Project visual preview">' +
+        '<div class="project-visual-body project-visual-body--media">' +
+        '<img class="project-visual-img" src="' +
+        escapeHTML(project.image) +
+        '" alt="' +
+        escapeHTML(project.imageAlt || project.title) +
+        '" width="1920" height="1080">' +
+        "</div>" +
+        "</section>"
+      : '<section class="detail-visual" aria-label="Project visual preview">' +
+        '<div class="project-visual-top" style="margin-bottom: 16px;">' +
+        '<span class="tag-pill">' +
+        escapeHTML(project.categories.join(" / ")) +
+        "</span>" +
+        '<span class="placeholder-label">[PROJECT VISUAL PLACEHOLDER]</span>' +
+        "</div>" +
+        '<div class="project-visual-body">' +
+        '<p class="project-visual-metric">' +
+        escapeHTML(project.visualHighlight) +
+        "</p>" +
+        '<p class="project-visual-caption">' +
+        escapeHTML(project.visualCaption) +
+        "</p>" +
+        "</div>" +
+        "</section>";
+
     mount.innerHTML =
       '<header class="detail-header">' +
       '<div class="archive-card__tags" style="margin-bottom: 16px;">' +
@@ -453,22 +607,7 @@
       "</p></div>" +
       "</div>" +
       "</header>" +
-      '<section class="detail-visual" aria-label="Project visual preview">' +
-      '<div class="project-visual-top" style="margin-bottom: 16px;">' +
-      '<span class="tag-pill">' +
-      escapeHTML(project.categories.join(" / ")) +
-      "</span>" +
-      '<span class="placeholder-label">[PROJECT VISUAL PLACEHOLDER]</span>' +
-      "</div>" +
-      '<div class="project-visual-body">' +
-      '<p class="project-visual-metric">' +
-      escapeHTML(project.visualHighlight) +
-      "</p>" +
-      '<p class="project-visual-caption">' +
-      escapeHTML(project.visualCaption) +
-      "</p>" +
-      "</div>" +
-      "</section>" +
+      detailVisualHtml +
       ndaHtml +
       '<section class="case-blocks" aria-label="Case study breakdown">' +
       '<article class="case-block"><p class="case-block__num">01</p><h2 class="case-block__title">Business Problem</h2><p class="case-block__body">' +
@@ -492,6 +631,8 @@
     initScrollSpy();
     initHeroRotator();
     initCopyEmail();
+    initContactForm();
+    initFeaturedProjects();
     initProjectsArchive();
     initProjectDetail();
   });

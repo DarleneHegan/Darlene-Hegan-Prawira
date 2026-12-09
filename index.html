@@ -7,8 +7,9 @@
   <meta name="description" content="Personal portfolio of Darlene Hegan Prawira, Computer Science final-year student focusing on Data Analysis, IT Business &amp; System Analysis, UI/UX, and Web Prototyping.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/projects-data.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body id="top">
@@ -18,7 +19,7 @@
   <header class="site-header">
     <div class="nav-inner">
       <a class="brand-logo" href="index.html" aria-label="Darlene Hegan Prawira Home">
-        DARLENE<span class="brand-logo__dot">.</span>
+        DARLENE HEGAN PRAWIRA<span class="brand-logo__dot">.</span>
       </a>
 
       <nav aria-label="Primary navigation">
@@ -58,24 +59,13 @@
     <section class="hero section--first" aria-labelledby="hero-heading">
       <div class="container hero-grid">
         <div>
-          <p class="hero-intro">
-            Hi, I'm Darlene Hegan Prawira, Computer Science Final-Year Student &amp;
-          </p>
-          <h1 id="hero-heading" class="display-xl">
-            DARLENE<br>HEGAN PRAWIRA.
+          <h1 id="hero-heading" class="hero-headline">
+            <span class="hero-greeting">Hi, I'm</span>
+            <span class="hero-name">Alen<span class="brand-logo__dot">.</span></span>
           </h1>
 
           <div class="hero-role-row">
             <span class="hero-role-rotator" data-role-rotator aria-live="polite">Data Analyst</span>
-            <button
-              type="button"
-              class="rotator-toggle"
-              data-rotator-toggle
-              aria-pressed="false"
-              aria-label="Pause rotating role titles"
-            >
-              Pause
-            </button>
           </div>
 
           <p class="hero-sub">
@@ -230,132 +220,15 @@
           </p>
         </div>
 
-        <div class="featured-list">
-          <!-- Featured Project 1 -->
-          <article class="featured-row">
-            <div class="project-visual-card">
-              <div class="project-visual-top">
-                <span class="tag-pill">Data Analysis</span>
-                <span class="placeholder-label">[PROJECT VISUAL PLACEHOLDER]</span>
-              </div>
-              <div class="project-visual-body">
-                <p class="project-visual-metric">26.54% Churn Rate</p>
-                <p class="project-visual-caption">
-                  7,043 telecom customer accounts analyzed with SQL, Excel, and Power BI DAX retention cohorts.
-                </p>
-              </div>
-            </div>
-
-            <div class="project-content">
-              <div>
-                <h3 class="project-title">Telco Customer Churn &amp; Retention Analysis</h3>
-                <p class="project-summary">
-                  Analyzed 7,043 customer accounts with a 26.54% churn rate using SQL, Excel, and Power BI (DAX) to isolate contract and billing churn drivers. Delivered actionable retention views prioritizing high-risk month-to-month cohorts.
-                </p>
-              </div>
-
-              <div class="project-meta">
-                <h4 class="project-meta__heading">Project Info</h4>
-                <div class="project-meta__row">
-                  <span class="project-meta__label">Category</span>
-                  <span class="project-meta__value">Data Analysis</span>
-                </div>
-                <div class="project-meta__row">
-                  <span class="project-meta__label">Tech Stack</span>
-                  <span class="project-meta__value">SQL, Microsoft Excel, Power BI (DAX)</span>
-                </div>
-              </div>
-
-              <div>
-                <a class="accent-link" href="project-detail.html?id=telco-churn">Read Case Study</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Featured Project 2 -->
-          <article class="featured-row">
-            <div class="project-visual-card">
-              <div class="project-visual-top">
-                <span class="tag-pill">System &amp; Web</span>
-                <span class="placeholder-label">[PROJECT VISUAL PLACEHOLDER]</span>
-              </div>
-              <div class="project-visual-body">
-                <p class="project-visual-metric">End-to-End Agile</p>
-                <p class="project-visual-caption">
-                  PRD specification, automated FTE calculation logic, multi-tier approval workflow, and manual QA.
-                </p>
-              </div>
-            </div>
-
-            <div class="project-content">
-              <div>
-                <h3 class="project-title">Ops and Productivity Management Tools</h3>
-                <p class="project-summary">
-                  Led Agile delivery of an internal web application from PRD authoring through automated FTE calculation logic, multi-tier approval flows, and manual QA testing. Built with Python Flask and SQLAlchemy for structured operational governance.
-                </p>
-              </div>
-
-              <div class="project-meta">
-                <h4 class="project-meta__heading">Project Info</h4>
-                <div class="project-meta__row">
-                  <span class="project-meta__label">Category</span>
-                  <span class="project-meta__value">System &amp; Web</span>
-                </div>
-                <div class="project-meta__row">
-                  <span class="project-meta__label">Tech Stack</span>
-                  <span class="project-meta__value">PRD / Agile, Python Flask, SQLAlchemy, Manual QA</span>
-                </div>
-              </div>
-
-              <div>
-                <a class="accent-link" href="project-detail.html?id=ops-productivity-tools">Read Case Study</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Featured Project 3 -->
-          <article class="featured-row">
-            <div class="project-visual-card">
-              <div class="project-visual-top">
-                <div class="archive-card__tags">
-                  <span class="tag-pill">Business Plan</span>
-                  <span class="tag-pill">UI/UX</span>
-                </div>
-                <span class="placeholder-label">[PROJECT VISUAL PLACEHOLDER]</span>
-              </div>
-              <div class="project-visual-body">
-                <p class="project-visual-metric">~600 Hours / Month</p>
-                <p class="project-visual-caption">
-                  Projected manual verification savings through Event-Driven Monitoring and Figma UI prototype.
-                </p>
-              </div>
-            </div>
-
-            <div class="project-content">
-              <div>
-                <h3 class="project-title">SENTINEL: Network Monitoring &amp; Compliance Proposal</h3>
-                <p class="project-summary">
-                  Designed an Event-Driven Monitoring solution and Figma UI prototype replacing repetitive manual verification checklists with automated anomaly alerts. Projected ~600 hours/month in manual effort savings with digital audit trails.
-                </p>
-              </div>
-
-              <div class="project-meta">
-                <h4 class="project-meta__heading">Project Info</h4>
-                <div class="project-meta__row">
-                  <span class="project-meta__label">Category</span>
-                  <span class="project-meta__value">Business Plan, UI/UX</span>
-                </div>
-                <div class="project-meta__row">
-                  <span class="project-meta__label">Tech Stack</span>
-                  <span class="project-meta__value">Process Modeling, Figma, Cost-Benefit Analysis</span>
-                </div>
-              </div>
-
-              <div>
-                <a class="accent-link" href="project-detail.html?id=sentinel-network-monitoring">Read Case Study</a>
-              </div>
-            </div>
-          </article>
+        <!--
+          TOP 3 FEATURED PROJECTS:
+          Otomatis dirender dari js/projects-data.js (mengambil 3 proyek pertama yang memiliki featured: true).
+        -->
+        <div class="featured-list" data-featured-list>
+          <div class="state-panel" role="status">
+            <h3 class="state-panel__title">Loading featured projects</h3>
+            <p class="state-panel__desc">Retrieving top 3 projects from js/projects-data.js.</p>
+          </div>
         </div>
 
         <div class="featured-footer-cta">
@@ -470,52 +343,126 @@
 
     <!-- 8. Contact Me -->
     <section id="contact" class="section" aria-labelledby="contact-heading">
-      <div class="container editorial-split">
-        <div>
-          <h2 id="contact-heading" class="section-title">Let's Connect</h2>
+      <div class="container">
+        <div class="section-header-block">
+          <h2 id="contact-heading" class="section-title">Get in Touch</h2>
           <p class="section-intro">
             Open for Internship and Entry-Level / Fresh Graduate roles in Data Analysis, IT Business Analysis, and System Analysis.
           </p>
         </div>
 
-        <div class="contact-card">
-          <div>
-            <div class="email-row">
-              <a class="email-address" href="mailto:darlene.prawira@gmail.com">darlene.prawira@gmail.com</a>
-              <button
-                type="button"
-                class="btn-primary"
-                data-copy-email="darlene.prawira@gmail.com"
+        <div class="contact-layout">
+          <form class="contact-form" data-contact-form novalidate>
+            <div class="form-field">
+              <label class="form-label" for="contact-name">Name</label>
+              <input
+                class="form-input"
+                id="contact-name"
+                name="name"
+                type="text"
+                placeholder="Your name"
+                autocomplete="name"
+                required
               >
-                Copy Email
-              </button>
             </div>
-            <p class="copy-feedback" data-copy-feedback aria-live="polite"></p>
-          </div>
 
-          <div class="contact-links-grid">
-            <a
-              class="contact-channel"
-              href="https://www.linkedin.com/in/darlenehegan"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div>
-                <strong>LinkedIn</strong>
-                <div class="contact-channel__sub">linkedin.com/in/darlenehegan</div>
-              </div>
-              <span aria-hidden="true">&#8599;</span>
-            </a>
-
-            <!-- TODO: Replace with actual GitHub profile URL once provided -->
-            <div class="contact-channel" aria-label="GitHub profile link coming soon">
-              <div>
-                <strong>GitHub</strong>
-                <div class="contact-channel__sub">Profile link coming soon</div>
-              </div>
-              <span class="placeholder-label">Coming soon</span>
+            <div class="form-field">
+              <label class="form-label" for="contact-email">Email</label>
+              <input
+                class="form-input"
+                id="contact-email"
+                name="email"
+                type="email"
+                placeholder="your@email.com"
+                autocomplete="email"
+                required
+              >
             </div>
-          </div>
+
+            <div class="form-field">
+              <label class="form-label" for="contact-message">Message</label>
+              <textarea
+                class="form-textarea"
+                id="contact-message"
+                name="message"
+                rows="5"
+                placeholder="Tell me about your project or opportunity..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary contact-submit">
+              <span>Send Message</span>
+            </button>
+
+            <p class="form-feedback" data-form-feedback aria-live="polite"></p>
+          </form>
+
+          <aside class="contact-info" aria-label="Direct contact and social links">
+            <div class="contact-info-group">
+              <h3 class="contact-info-heading">Contact</h3>
+              <div class="contact-item-row">
+                <a class="contact-item" href="mailto:darlene.prawira@gmail.com">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                    <path d="M3 7L12 13L21 7"></path>
+                  </svg>
+                  <span>darlene.prawira@gmail.com</span>
+                </a>
+                <button
+                  type="button"
+                  class="contact-copy-btn"
+                  data-copy-email="darlene.prawira@gmail.com"
+                >
+                  Copy
+                </button>
+              </div>
+              <p class="copy-feedback" data-copy-feedback aria-live="polite"></p>
+            </div>
+
+            <div class="contact-info-group">
+              <h3 class="contact-info-heading">Social</h3>
+              <ul class="contact-social-list">
+                <li>
+                  <!-- TODO: Replace with actual GitHub profile URL once finalized -->
+                  <div class="contact-item contact-item--muted" aria-label="GitHub profile coming soon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2C6.48 2 2 6.58 2 12.23C2 16.75 4.87 20.58 8.84 21.93C9.34 22.02 9.52 21.71 9.52 21.44C9.52 21.2 9.51 20.41 9.51 19.57C7 20.04 6.35 18.93 6.15 18.35C6.04 18.06 5.55 17.18 5.12 16.94C4.77 16.75 4.27 16.28 5.11 16.27C5.9 16.26 6.46 17.01 6.65 17.32C7.55 18.87 8.99 18.43 9.56 18.17C9.65 17.5 9.91 17.05 10.2 16.79C7.98 16.53 5.66 15.65 5.66 11.75C5.66 10.64 6.05 9.72 6.69 9.01C6.59 8.75 6.24 7.7 6.79 6.29C6.79 6.29 7.63 6.02 9.54 7.34C10.34 7.11 11.19 7 12.04 7C12.89 7 13.74 7.11 14.54 7.34C16.45 6.01 17.29 6.29 17.29 6.29C17.84 7.7 17.49 8.75 17.39 9.01C18.03 9.72 18.42 10.63 18.42 11.75C18.42 15.66 16.09 16.53 13.87 16.79C14.24 17.11 14.56 17.73 14.56 18.7C14.56 20.08 14.55 21.19 14.55 21.44C14.55 21.71 14.73 22.03 15.23 21.93C19.2 20.58 22.06 16.74 22.06 12.23C22.06 6.58 17.52 2 12 2Z"/>
+                    </svg>
+                    <span>GitHub</span>
+                    <span class="placeholder-label">(Coming soon)</span>
+                  </div>
+                </li>
+
+                <li>
+                  <a
+                    class="contact-item"
+                    href="https://www.linkedin.com/in/darlenehegan"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/>
+                    </svg>
+                    <span>LinkedIn</span>
+                  </a>
+                </li>
+
+                <li>
+                  <!-- TODO: Replace with actual Instagram profile URL once finalized -->
+                  <div class="contact-item contact-item--muted" aria-label="Instagram profile coming soon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                      <circle cx="12" cy="12" r="4"></circle>
+                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+                    </svg>
+                    <span>Instagram</span>
+                    <span class="placeholder-label">(Coming soon)</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -523,7 +470,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p style="margin: 0;">&copy; 2026 Darlene Hegan Prawira. Built with HTML5, CSS3, and Vanilla JavaScript.</p>
+      <p style="margin: 0;">&copy; 2026 Darlene Hegan Prawira.</p>
       <a class="back-to-top" href="#top">Back to Top</a>
     </div>
   </footer>
