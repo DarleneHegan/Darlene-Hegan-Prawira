@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Projects Archive | Darlene Hegan Prawira</title>
+  <meta name="description" content="Complete project archive of Darlene Hegan Prawira across Data Analysis, System &amp; Web, UI/UX, Business Plan, and AI/ML.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/projects-data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand-logo" href="index.html" aria-label="Darlene Hegan Prawira Home">
+        DARLENE<span class="brand-logo__dot">.</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="index.html#about">About</a></li>
+          <li><a class="nav-link" href="index.html#experience">Experience</a></li>
+          <li><a class="nav-link is-active" href="projects.html" aria-current="page">Projects</a></li>
+          <li><a class="nav-link" href="index.html#achievements">Achievements</a></li>
+          <li><a class="nav-cta" href="index.html#contact">Contact Me</a></li>
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        aria-label="Open navigation menu"
+      >
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <nav id="mobile-drawer" class="mobile-drawer" data-mobile-drawer aria-label="Mobile navigation" hidden>
+    <a class="mobile-drawer__link" href="index.html#about">About</a>
+    <a class="mobile-drawer__link" href="index.html#experience">Experience</a>
+    <a class="mobile-drawer__link is-active" href="projects.html">Projects</a>
+    <a class="mobile-drawer__link" href="index.html#achievements">Achievements</a>
+    <a class="btn-primary mobile-drawer__cta" href="index.html#contact">Contact Me</a>
+  </nav>
+
+  <main id="main-content">
+    <section class="page-hero" aria-labelledby="archive-heading">
+      <div class="container">
+        <h1 id="archive-heading" class="display-xl">All Projects</h1>
+        <p class="section-intro">
+          Archive of academic, internship, competition, and bootcamp projects. Filter by category to inspect relevant case studies.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Project archive list">
+      <div class="container">
+        <div class="filter-toolbar">
+          <div class="filter-group" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn is-active" data-filter-category="ALL" aria-pressed="true">ALL</button>
+            <button type="button" class="filter-btn" data-filter-category="Data Analysis" aria-pressed="false">Data Analysis</button>
+            <button type="button" class="filter-btn" data-filter-category="System & Web" aria-pressed="false">System &amp; Web</button>
+            <button type="button" class="filter-btn" data-filter-category="UI/UX" aria-pressed="false">UI/UX</button>
+            <button type="button" class="filter-btn" data-filter-category="Business Plan" aria-pressed="false">Business Plan</button>
+            <button type="button" class="filter-btn" data-filter-category="AI/ML" aria-pressed="false">AI/ML</button>
+          </div>
+          <p class="filter-count" data-filter-count aria-live="polite">Loading projects...</p>
+        </div>
+
+        <div data-archive-state hidden></div>
+
+        <div class="archive-grid" data-archive-grid>
+          <div class="state-panel" role="status">
+            <h2 class="state-panel__title">Loading project archive</h2>
+            <p class="state-panel__desc">Preparing case studies from the local dataset.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p style="margin: 0;">&copy; 2026 Darlene Hegan Prawira. Built with HTML5, CSS3, and Vanilla JavaScript.</p>
+      <a class="back-to-top" href="#top">Back to Top</a>
+    </div>
+  </footer>
+</body>
+</html>
