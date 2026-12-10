@@ -277,7 +277,7 @@ button {
 .nav-menu {
   display: none;
   align-items: center;
-  gap: 28px;
+  gap: clamp(16px, 2vw, 28px);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -288,8 +288,9 @@ button {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   font-weight: 500;
+  white-space: nowrap;
   color: var(--text-secondary);
   transition: color var(--transition-fast);
 }
@@ -320,6 +321,7 @@ button {
   color: var(--text-on-accent);
   font-size: 0.875rem;
   font-weight: 700;
+  white-space: nowrap;
   text-transform: uppercase;
   letter-spacing: 0.03em;
   transition: background-color var(--transition-fast), transform var(--transition-fast);
@@ -374,11 +376,12 @@ button {
   inset: var(--nav-height) 0 0 0;
   z-index: 99;
   background-color: var(--bg-page);
-  padding: 32px var(--gutter);
+  padding: 24px var(--gutter) 32px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   border-top: 1px solid var(--border-rule);
+  overflow-y: auto;
 }
 
 .mobile-drawer[hidden] {
@@ -409,7 +412,7 @@ button {
   min-height: 52px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 960px) {
   .nav-menu {
     display: flex;
   }
@@ -589,7 +592,7 @@ button {
   font-size: clamp(1.125rem, 2.2vw, 1.5rem);
   font-weight: 700;
   color: var(--accent);
-  transition: opacity 220ms ease, transform 220ms var(--ease-out);
+  transition: opacity 200ms ease, transform 200ms var(--ease-out);
 }
 
 .hero-role-rotator.is-switching {
@@ -690,8 +693,6 @@ button {
 /* ---------- Work Experience (PRD 3.4 + Figma Experience) ---------- */
 .timeline {
   position: relative;
-  padding-left: 24px;
-  border-left: 1px solid var(--border-rule);
   display: flex;
   flex-direction: column;
   gap: 32px;
@@ -701,24 +702,11 @@ button {
   position: relative;
 }
 
-.timeline-item::before {
-  content: "";
-  position: absolute;
-  left: -30px;
-  top: 8px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background-color: var(--accent);
-  border: 2px solid var(--bg-page);
-}
-
 .timeline-header {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px 16px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
 }
 
 .timeline-role {
@@ -755,6 +743,81 @@ button {
 .timeline-bullets strong {
   color: var(--text-primary);
   font-weight: 600;
+}
+
+.experience-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(56px, 7vw, 88px);
+}
+
+.experience-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.experience-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .experience-layout {
+    grid-template-columns: minmax(260px, 380px) minmax(0, 1fr);
+    gap: 64px;
+  }
+
+  .experience-layout--reverse {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 380px);
+  }
+
+  .experience-layout--reverse .timeline-media {
+    order: 2;
+    justify-self: end;
+  }
+
+  .experience-layout--reverse .timeline {
+    order: 1;
+  }
+}
+
+.timeline-media {
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-rule);
+  background-color: var(--bg-surface);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.timeline-media:has(img) {
+  padding: 0;
+  border-style: solid;
+  border-color: var(--border-subtle);
+}
+
+.timeline-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.timeline-media__placeholder {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
 }
 
 /* ---------- Featured Projects (PRD 3.5 + Figma Featured Showcase) ---------- */
@@ -977,79 +1040,203 @@ button {
   background-color: transparent;
 }
 
-/* ---------- Achievements & Certifications (PRD 3.7) ---------- */
-.achievements-wrap {
+/* ---------- Honor and Awards (Alternating Left/Right Editorial Rows) ---------- */
+.awards-list {
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: clamp(44px, 6vw, 72px);
 }
 
-.subblock-title {
-  margin: 0 0 16px;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--accent);
-}
-
-.ruled-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-bottom: 1px solid var(--border-rule);
-}
-
-.ruled-list__item {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 6px 16px;
-  padding-block: 16px;
-  border-top: 1px solid var(--border-rule);
-}
-
-.ruled-list__title {
-  font-size: 1.0625rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.ruled-list__meta {
-  font-size: 0.9375rem;
-  color: var(--text-secondary);
-}
-
-.cert-grid {
+.award-row {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 14px;
+  gap: 28px;
+  align-items: center;
 }
 
-@media (min-width: 640px) {
-  .cert-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (min-width: 860px) {
+  .award-row {
+    grid-template-columns: minmax(280px, 0.92fr) minmax(0, 1.08fr);
+    gap: 56px;
+  }
+
+  .award-row--reverse {
+    grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.92fr);
+  }
+
+  .award-row--reverse .award-media {
+    order: 2;
+  }
+
+  .award-row--reverse .award-content {
+    order: 1;
   }
 }
 
-.cert-card {
+.award-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-rule);
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 18px 20px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
 }
 
-.cert-card__title {
-  margin: 0 0 4px;
-  font-size: 0.95rem;
+.award-media--has-img {
+  padding: 0;
+  border-style: solid;
+  border-color: var(--border-subtle);
+}
+
+.award-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.award-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.award-year {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.award-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
   font-weight: 700;
+  line-height: 1.25;
   color: var(--text-primary);
 }
 
-.cert-card__detail {
+.award-issuer {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.award-divider {
+  width: 40px;
+  height: 1px;
+  background-color: var(--border-rule);
+  margin-block: 8px;
+}
+
+.award-desc {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 58ch;
+}
+
+/* ---------- Certifications (Compact Small Cards, up to 20: 10 Top + 10 Bottom) ---------- */
+.cert-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .cert-mini-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .cert-mini-grid {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+.cert-mini-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.cert-mini-card:hover {
+  border-color: var(--border-rule);
+  transform: translateY(-2px);
+}
+
+.cert-mini-card__media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: var(--bg-page);
+  border: 1px dashed var(--border-rule);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+
+.cert-mini-card__media--has-img {
+  padding: 0;
+  border-style: solid;
+  border-color: var(--border-subtle);
+}
+
+.cert-mini-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cert-mini-card__placeholder {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
+  letter-spacing: 0.03em;
+}
+
+.cert-mini-card__issuer {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.cert-mini-card__title {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.cert-mini-card__year {
+  margin: auto 0 0;
+  padding-top: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
   color: var(--text-secondary);
 }
 

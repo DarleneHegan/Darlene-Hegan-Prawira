@@ -46,7 +46,7 @@
     });
 
     window.addEventListener("resize", function () {
-      if (window.innerWidth >= 768 && !drawer.hidden) {
+      if (window.innerWidth >= 960 && !drawer.hidden) {
         setOpen(false);
       }
     });
@@ -228,6 +228,227 @@
       window.location.href =
         "mailto:darlene.prawira@gmail.com?subject=" + subject + "&body=" + body;
     });
+  }
+
+  /* ---------- 4c. Work Experience Renderer (index.html) ---------- */
+  function initExperienceList() {
+    const container = document.querySelector("[data-experience-list]");
+    if (!container) return;
+
+    const experiences = Array.isArray(window.EXPERIENCE_DATA) ? window.EXPERIENCE_DATA : null;
+
+    if (!experiences) {
+      container.innerHTML =
+        '<div class="state-panel" role="alert">' +
+        '<h3 class="state-panel__title">Work experience could not be loaded</h3>' +
+        '<p class="state-panel__desc">The dataset js/experience-data.js is unavailable. Reload the page to try again.</p>' +
+        "</div>";
+      return;
+    }
+
+    if (!experiences.length) {
+      container.innerHTML =
+        '<div class="state-panel" role="status">' +
+        '<h3 class="state-panel__title">No work experience listed</h3>' +
+        '<p class="state-panel__desc">Add entries to window.EXPERIENCE_DATA in js/experience-data.js.</p>' +
+        "</div>";
+      return;
+    }
+
+    container.innerHTML = experiences
+      .map(function (item, index) {
+        const reverseClass = index % 2 === 1 ? " experience-layout--reverse" : "";
+        const mediaHtml = item.image
+          ? '<div class="timeline-media">' +
+            '<img src="' +
+            escapeHTML(item.image) +
+            '" alt="' +
+            escapeHTML(item.imageAlt || item.company || item.role) +
+            '" width="1200" height="900" loading="lazy">' +
+            "</div>"
+          : '<div class="timeline-media">' +
+            '<span class="timeline-media__placeholder">[EXPERIENCE PHOTO PLACEHOLDER]</span>' +
+            "</div>";
+
+        const bulletsHtml = Array.isArray(item.bullets)
+          ? item.bullets
+              .map(function (bullet) {
+                return "<li>" + escapeHTML(bullet) + "</li>";
+              })
+              .join("")
+          : "";
+
+        const categories = Array.isArray(item.categories)
+          ? item.categories
+          : item.category
+          ? [item.category]
+          : [];
+
+        const categoryHtml = categories.length
+          ? '<div class="experience-tags">' +
+            categories
+              .map(function (cat) {
+                return '<span class="tag-pill">' + escapeHTML(cat) + "</span>";
+              })
+              .join("") +
+            "</div>"
+          : "";
+
+        return (
+          '<div class="experience-layout' +
+          reverseClass +
+          '">' +
+          mediaHtml +
+          '<div class="timeline">' +
+          '<article class="timeline-item">' +
+          categoryHtml +
+          '<div class="timeline-header">' +
+          '<h3 class="timeline-role">' +
+          escapeHTML(item.role) +
+          "</h3>" +
+          '<span class="timeline-period">' +
+          escapeHTML(item.period) +
+          "</span>" +
+          "</div>" +
+          '<p class="timeline-company">' +
+          escapeHTML(item.company) +
+          "</p>" +
+          '<ul class="timeline-bullets">' +
+          bulletsHtml +
+          "</ul>" +
+          "</article>" +
+          "</div>" +
+          "</div>"
+        );
+      })
+      .join("");
+  }
+
+  /* ---------- 4d. Honor and Awards Renderer (index.html) ---------- */
+  function initAwardsList() {
+    const container = document.querySelector("[data-awards-list]");
+    if (!container) return;
+
+    const awards = Array.isArray(window.AWARDS_DATA) ? window.AWARDS_DATA : null;
+
+    if (!awards) {
+      container.innerHTML =
+        '<div class="state-panel" role="alert">' +
+        '<h3 class="state-panel__title">Honor and awards could not be loaded</h3>' +
+        '<p class="state-panel__desc">The dataset js/awards-certs-data.js is unavailable. Reload the page to try again.</p>' +
+        "</div>";
+      return;
+    }
+
+    if (!awards.length) {
+      container.innerHTML =
+        '<div class="state-panel" role="status">' +
+        '<h3 class="state-panel__title">No awards listed yet</h3>' +
+        '<p class="state-panel__desc">Add entries to window.AWARDS_DATA in js/awards-certs-data.js.</p>' +
+        "</div>";
+      return;
+    }
+
+    container.innerHTML = awards
+      .map(function (item, index) {
+        const reverseClass = index % 2 === 1 ? " award-row--reverse" : "";
+        const mediaHtml = item.image
+          ? '<div class="award-media award-media--has-img">' +
+            '<img src="' +
+            escapeHTML(item.image) +
+            '" alt="' +
+            escapeHTML(item.imageAlt || item.title) +
+            '" width="1200" height="750" loading="lazy">' +
+            "</div>"
+          : '<div class="award-media">' +
+            '<span class="timeline-media__placeholder">[AWARD PHOTO PLACEHOLDER]</span>' +
+            "</div>";
+
+        return (
+          '<article class="award-row' +
+          reverseClass +
+          '">' +
+          mediaHtml +
+          '<div class="award-content">' +
+          '<p class="award-year">' +
+          escapeHTML(item.year || "") +
+          "</p>" +
+          '<h3 class="award-title">' +
+          escapeHTML(item.title || "") +
+          "</h3>" +
+          '<p class="award-issuer">' +
+          escapeHTML(item.issuer || "") +
+          "</p>" +
+          '<div class="award-divider" aria-hidden="true"></div>' +
+          '<p class="award-desc">' +
+          escapeHTML(item.description || "") +
+          "</p>" +
+          "</div>" +
+          "</article>"
+        );
+      })
+      .join("");
+  }
+
+  /* ---------- 4e. Certifications Compact Grid Renderer (up to 20: 10 top + 10 bottom) ---------- */
+  function initCertificationsGrid() {
+    const container = document.querySelector("[data-certifications-grid]");
+    if (!container) return;
+
+    const certs = Array.isArray(window.CERTIFICATIONS_DATA)
+      ? window.CERTIFICATIONS_DATA
+      : null;
+
+    if (!certs) {
+      container.innerHTML =
+        '<div class="state-panel" role="alert">' +
+        '<h3 class="state-panel__title">Certifications could not be loaded</h3>' +
+        '<p class="state-panel__desc">The dataset js/awards-certs-data.js is unavailable. Reload the page to try again.</p>' +
+        "</div>";
+      return;
+    }
+
+    if (!certs.length) {
+      container.innerHTML =
+        '<div class="state-panel" role="status">' +
+        '<h3 class="state-panel__title">No certifications listed yet</h3>' +
+        '<p class="state-panel__desc">Add entries to window.CERTIFICATIONS_DATA in js/awards-certs-data.js.</p>' +
+        "</div>";
+      return;
+    }
+
+    const visibleCerts = certs.slice(0, 20);
+
+    container.innerHTML = visibleCerts
+      .map(function (cert) {
+        const mediaHtml = cert.image
+          ? '<div class="cert-mini-card__media cert-mini-card__media--has-img">' +
+            '<img src="' +
+            escapeHTML(cert.image) +
+            '" alt="' +
+            escapeHTML(cert.imageAlt || cert.title) +
+            '" width="800" height="600" loading="lazy">' +
+            "</div>"
+          : '<div class="cert-mini-card__media">' +
+            '<span class="cert-mini-card__placeholder">[CERT IMAGE]</span>' +
+            "</div>";
+
+        return (
+          '<article class="cert-mini-card">' +
+          mediaHtml +
+          '<p class="cert-mini-card__issuer">' +
+          escapeHTML(cert.issuer || "") +
+          "</p>" +
+          '<h3 class="cert-mini-card__title">' +
+          escapeHTML(cert.title || "") +
+          "</h3>" +
+          '<p class="cert-mini-card__year">' +
+          escapeHTML(cert.year || "") +
+          "</p>" +
+          "</article>"
+        );
+      })
+      .join("");
   }
 
   /* ---------- 5. Featured Projects Renderer (index.html) ---------- */
@@ -632,6 +853,9 @@
     initHeroRotator();
     initCopyEmail();
     initContactForm();
+    initExperienceList();
+    initAwardsList();
+    initCertificationsGrid();
     initFeaturedProjects();
     initProjectsArchive();
     initProjectDetail();

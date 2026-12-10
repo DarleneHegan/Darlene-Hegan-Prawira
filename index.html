@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/experience-data.js" defer></script>
+  <script src="js/awards-certs-data.js" defer></script>
   <script src="js/projects-data.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
@@ -27,7 +29,8 @@
           <li><a class="nav-link" href="#about" data-section="about">About</a></li>
           <li><a class="nav-link" href="#experience" data-section="experience">Experience</a></li>
           <li><a class="nav-link" href="#projects" data-section="projects">Projects</a></li>
-          <li><a class="nav-link" href="#achievements" data-section="achievements">Achievements</a></li>
+          <li><a class="nav-link" href="#awards" data-section="awards">Honor and Awards</a></li>
+          <li><a class="nav-link" href="#certifications" data-section="certifications">Certifications</a></li>
           <li><a class="nav-cta" href="#contact">Contact Me</a></li>
         </ul>
       </nav>
@@ -50,7 +53,8 @@
     <a class="mobile-drawer__link" href="#about">About</a>
     <a class="mobile-drawer__link" href="#experience">Experience</a>
     <a class="mobile-drawer__link" href="#projects">Projects</a>
-    <a class="mobile-drawer__link" href="#achievements">Achievements</a>
+    <a class="mobile-drawer__link" href="#awards">Honor and Awards</a>
+    <a class="mobile-drawer__link" href="#certifications">Certifications</a>
     <a class="btn-primary mobile-drawer__cta" href="#contact">Contact Me</a>
   </nav>
 
@@ -61,7 +65,7 @@
         <div>
           <h1 id="hero-heading" class="hero-headline">
             <span class="hero-greeting">Hi, I'm</span>
-            <span class="hero-name">Alen<span class="brand-logo__dot">.</span></span>
+            <span class="hero-name">Alen</span>
           </h1>
 
           <div class="hero-role-row">
@@ -183,29 +187,18 @@
       </div>
     </section>
 
-    <!-- 4. Work Experience -->
+    <!-- 4. Work Experience (Otomatis dirender ke bawah dari js/experience-data.js) -->
     <section id="experience" class="section" aria-labelledby="experience-heading">
-      <div class="container editorial-split">
-        <div>
-          <h2 id="experience-heading" class="section-title">Work Experience</h2>
+      <div class="container">
+        <div class="section-header-block">
+          <h2 id="experience-heading" class="section-title">Experience</h2>
         </div>
 
-        <div class="timeline">
-          <article class="timeline-item">
-            <div class="timeline-header">
-              <h3 class="timeline-role">Operations, Technology, Analytics, &amp; AI Management Office Intern</h3>
-              <span class="timeline-period">May 2026 - Nov 2026</span>
-            </div>
-            <p class="timeline-company">PT Bank CIMB Niaga Tbk</p>
-            <ul class="timeline-bullets">
-              <li>
-                Conducted ethnographic and time-motion studies across <strong>50+ operational activities</strong> in 5 IT Infrastructure &amp; Operations units, uncovering an average productivity rate of <strong>110.9%</strong> and identifying 3 overworked units (&gt;110%).
-              </li>
-              <li>
-                Served as the analytical liaison between Operations and IT teams to formulate business requirements, standardize operational governance, and design internal dashboard and web application solutions.
-              </li>
-            </ul>
-          </article>
+        <div class="experience-list" data-experience-list>
+          <div class="state-panel" role="status">
+            <h3 class="state-panel__title">Loading work experience</h3>
+            <p class="state-panel__desc">Retrieving experience entries from js/experience-data.js.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -214,7 +207,7 @@
     <section id="projects" class="section" aria-labelledby="projects-heading">
       <div class="container">
         <div class="section-header-block">
-          <h2 id="projects-heading" class="section-title">Featured Projects</h2>
+          <h2 id="projects-heading" class="section-title">Projects</h2>
           <p class="section-intro">
             Three headline case studies covering customer retention analytics, internal operations software delivery, and event-driven monitoring design.
           </p>
@@ -283,59 +276,33 @@
       </div>
     </section>
 
-    <!-- 7. Achievements & Certifications -->
-    <section id="achievements" class="section" aria-labelledby="achievements-heading">
-      <div class="container editorial-split">
-        <div>
-          <h2 id="achievements-heading" class="section-title">Achievements &amp; Certifications</h2>
+    <!-- 7. Honor and Awards (Otomatis dirender bergantian kiri/kanan dari js/awards-certs-data.js) -->
+    <section id="awards" class="section" aria-labelledby="awards-heading">
+      <div class="container">
+        <div class="section-header-block">
+          <h2 id="awards-heading" class="section-title">Honor and Awards</h2>
         </div>
 
-        <div class="achievements-wrap">
-          <div>
-            <h3 class="subblock-title">Competitions &amp; Awards</h3>
-            <ul class="ruled-list">
-              <li class="ruled-list__item">
-                <span class="ruled-list__title">Group Winner: Digital Leadership Academy, SheCodes Society Batch 3</span>
-                <span class="ruled-list__meta">2026</span>
-              </li>
-              <li class="ruled-list__item">
-                <span class="ruled-list__title">Best Execution Confidence: Youth Microfound National Business Plan Competition</span>
-                <span class="ruled-list__meta">2026</span>
-              </li>
-              <li class="ruled-list__item">
-                <span class="ruled-list__title">Top 30 Finalist: Ericsson Hackathon</span>
-                <span class="ruled-list__meta">2025</span>
-              </li>
-              <li class="ruled-list__item">
-                <span class="ruled-list__title">Semifinalist: Samsung Solve for Tomorrow</span>
-                <span class="ruled-list__meta">2025</span>
-              </li>
-            </ul>
+        <div class="awards-list" data-awards-list>
+          <div class="state-panel" role="status">
+            <h3 class="state-panel__title">Loading honor and awards</h3>
+            <p class="state-panel__desc">Retrieving award entries from js/awards-certs-data.js.</p>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div>
-            <h3 class="subblock-title">Leadership &amp; Certifications</h3>
-            <div class="cert-grid">
-              <article class="cert-card">
-                <h4 class="cert-card__title">Core Team Event, GDG on Campus Binus</h4>
-                <p class="cert-card__detail">Executed 14 events serving 250+ participants per session.</p>
-              </article>
+    <!-- 8. Certifications (Kotak kecil maks. 20: atas 10 + bawah 10 dari js/awards-certs-data.js) -->
+    <section id="certifications" class="section" aria-labelledby="certifications-heading">
+      <div class="container">
+        <div class="section-header-block">
+          <h2 id="certifications-heading" class="section-title">Certifications</h2>
+        </div>
 
-              <article class="cert-card">
-                <h4 class="cert-card__title">Education Content Lead, Data Science Club</h4>
-                <p class="cert-card__detail">Authored and curated 12 structured Python learning modules.</p>
-              </article>
-
-              <article class="cert-card">
-                <h4 class="cert-card__title">HackerRank SQL (Basic)</h4>
-                <p class="cert-card__detail">Verified SQL querying and relational database certification (2026).</p>
-              </article>
-
-              <article class="cert-card">
-                <h4 class="cert-card__title">Dicoding (IDCamp) Data Analysis &amp; Machine Learning</h4>
-                <p class="cert-card__detail">Data Analysis, Fundamental Data Processing, and Machine Learning tracks (2025).</p>
-              </article>
-            </div>
+        <div class="cert-mini-grid" data-certifications-grid>
+          <div class="state-panel" role="status">
+            <h3 class="state-panel__title">Loading certifications</h3>
+            <p class="state-panel__desc">Retrieving certification entries from js/awards-certs-data.js.</p>
           </div>
         </div>
       </div>
