@@ -1,11 +1,3 @@
-/* ==========================================================================
-   Personal Portfolio Website - Darlene Hegan Prawira
-   Design Read: Dark editorial portfolio for HR/recruiters & hiring managers,
-   using the Figma developer portfolio visual system (#0A0A0A ground, #1A1A1A
-   surface, #484848 rules, #D3E97A accent, Bebas Neue + Manrope).
-   Dials: ENERGY 2 / RHYTHM 3 / MOTION 2
-   ========================================================================== */
-
 :root {
   /* Core Palette (Figma visual system) */
   --bg-page: #0a0a0a;
@@ -33,7 +25,8 @@
 
   /* Typography */
   --font-display: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
-  --font-body: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body:
+    "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   /* Spacing & Layout */
   --container-max: 1224px;
@@ -324,7 +317,9 @@ button {
   white-space: nowrap;
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  transition: background-color var(--transition-fast), transform var(--transition-fast);
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
 }
 
 .nav-cta:hover {
@@ -359,7 +354,9 @@ button {
   width: 20px;
   height: 2px;
   background-color: var(--text-primary);
-  transition: transform var(--transition-fast), opacity var(--transition-fast);
+  transition:
+    transform var(--transition-fast),
+    opacity var(--transition-fast);
 }
 
 .nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(1) {
@@ -438,7 +435,9 @@ button {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  transition: background-color var(--transition-fast), transform var(--transition-fast);
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
 }
 
 .btn-primary:hover {
@@ -472,7 +471,10 @@ button {
   color: var(--text-primary);
   font-size: 0.9375rem;
   font-weight: 600;
-  transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .btn-secondary:hover {
@@ -494,7 +496,10 @@ button {
   background-color: var(--bg-surface-elevated);
   color: var(--accent);
   border: 1px solid transparent;
-  transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
 }
 
 .icon-circle:hover {
@@ -519,7 +524,9 @@ button {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  transition: color var(--transition-fast), border-color var(--transition-fast);
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
 .accent-link:hover {
@@ -592,7 +599,9 @@ button {
   font-size: clamp(1.125rem, 2.2vw, 1.5rem);
   font-weight: 700;
   color: var(--accent);
-  transition: opacity 200ms ease, transform 200ms var(--ease-out);
+  transition:
+    opacity 200ms ease,
+    transform 200ms var(--ease-out);
 }
 
 .hero-role-rotator.is-switching {
@@ -762,7 +771,7 @@ button {
   display: grid;
   grid-template-columns: 1fr;
   gap: 32px;
-  align-items: start;
+  align-items: end;
 }
 
 @media (min-width: 960px) {
@@ -799,7 +808,10 @@ button {
   padding: 16px;
 }
 
-.timeline-media:has(img) {
+.timeline-media:has(img),
+.timeline-media--has-img {
+  aspect-ratio: auto;
+  height: auto;
   padding: 0;
   border-style: solid;
   border-color: var(--border-subtle);
@@ -807,8 +819,7 @@ button {
 
 .timeline-media img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
   display: block;
 }
 
@@ -861,7 +872,9 @@ button {
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
-  transition: border-color var(--transition-med), box-shadow var(--transition-med);
+  transition:
+    border-color var(--transition-med),
+    box-shadow var(--transition-med);
 }
 
 .featured-row:hover .project-visual-card,
@@ -1144,100 +1157,91 @@ button {
   max-width: 58ch;
 }
 
-/* ---------- Certifications (Compact Small Cards, up to 20: 10 Top + 10 Bottom) ---------- */
+/* ---------- Certifications (3-Column Card Grid on Right Split) ---------- */
 .cert-mini-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: 1fr;
+  gap: 16px;
 }
 
 @media (min-width: 640px) {
   .cert-mini-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 960px) {
   .cert-mini-grid {
-    grid-template-columns: repeat(10, minmax(0, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
   }
 }
 
 .cert-mini-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 10px;
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  transition: border-color var(--transition-fast), transform var(--transition-fast);
+  gap: 14px;
+  text-decoration: none;
+  color: inherit;
+  transition:
+    border-color var(--transition-fast),
+    transform var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
-.cert-mini-card:hover {
-  border-color: var(--border-rule);
+.cert-mini-card--link {
+  cursor: pointer;
+}
+
+.cert-mini-card--link:hover,
+.cert-mini-card--link:focus-visible {
+  border-color: var(--accent);
   transform: translateY(-2px);
 }
 
-.cert-mini-card__media {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  border-radius: 6px;
-  overflow: hidden;
-  background-color: var(--bg-page);
-  border: 1px dashed var(--border-rule);
+.cert-mini-card__top {
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 6px;
-}
-
-.cert-mini-card__media--has-img {
-  padding: 0;
-  border-style: solid;
-  border-color: var(--border-subtle);
-}
-
-.cert-mini-card__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.cert-mini-card__placeholder {
-  font-size: 0.65rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  text-align: center;
-  letter-spacing: 0.03em;
+  justify-content: space-between;
+  gap: 10px;
 }
 
 .cert-mini-card__issuer {
   margin: 0;
-  font-size: 0.72rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(211, 233, 122, 0.12);
+  border: 1px solid rgba(211, 233, 122, 0.28);
+  font-size: 0.75rem;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.2;
   color: var(--accent);
-  overflow-wrap: anywhere;
-}
-
-.cert-mini-card__title {
-  margin: 0;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--text-primary);
+  max-width: 100%;
   overflow-wrap: anywhere;
 }
 
 .cert-mini-card__year {
-  margin: auto 0 0;
-  padding-top: 4px;
-  font-size: 0.75rem;
+  margin: 0;
+  font-size: 0.8125rem;
   font-weight: 500;
   color: var(--text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cert-mini-card__title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
 }
 
 /* ---------- Contact Me & Footer (PRD 3.8 + Get in Touch Layout) ---------- */
@@ -1284,7 +1288,9 @@ button {
   font-family: var(--font-body);
   font-size: 0.95rem;
   line-height: 1.5;
-  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
 .form-input::placeholder,
@@ -1385,7 +1391,9 @@ a.contact-item:hover {
   color: var(--text-primary);
   font-size: 0.8125rem;
   font-weight: 600;
-  transition: border-color var(--transition-fast), color var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .contact-copy-btn:hover {
@@ -1436,7 +1444,9 @@ a.contact-item:hover {
   color: var(--text-primary);
   font-size: 0.875rem;
   font-weight: 600;
-  transition: border-color var(--transition-fast), color var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .back-to-top:hover {
@@ -1477,7 +1487,10 @@ a.contact-item:hover {
   color: var(--text-secondary);
   font-size: 0.875rem;
   font-weight: 600;
-  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
 .filter-btn:hover {
@@ -1524,7 +1537,11 @@ a.contact-item:hover {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  transition: transform var(--transition-med), border-color var(--transition-med), box-shadow var(--transition-med), opacity var(--transition-fast);
+  transition:
+    transform var(--transition-med),
+    border-color var(--transition-med),
+    box-shadow var(--transition-med),
+    opacity var(--transition-fast);
 }
 
 .archive-card:hover {
@@ -1587,7 +1604,6 @@ a.contact-item:hover {
   font-size: 0.9375rem;
   color: var(--text-secondary);
   line-height: 1.6;
-  flex-grow: 1;
 }
 
 .archive-card__stack {
@@ -1597,6 +1613,11 @@ a.contact-item:hover {
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+.archive-card > div:last-child {
+  margin-top: auto;
+  padding-top: 4px;
 }
 
 .stack-chip {
@@ -1617,6 +1638,13 @@ a.contact-item:hover {
 .detail-header {
   padding-bottom: 32px;
   border-bottom: 1px solid var(--border-rule);
+}
+
+.detail-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
 }
 
 .detail-meta-bar {

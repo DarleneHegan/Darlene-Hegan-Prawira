@@ -1,29 +1,7 @@
-/**
- * Portfolio Projects Dataset (11 Projects per PRD Section 4A)
- * NDA Guardrail (PRD 4B): Corporate internship projects omit company logos,
- * internal security vendor/system names, and unrounded internal work-hour figures.
- *
- * ============================================================================
- * TEMPLATE CARA MEMASUKKAN / MENGGANTI FOTO PROYEK:
- * Cukup isi properti `image` di bawah dengan link (URL) atau path lokal,
- * lalu isi `imageAlt` dengan deskripsi singkat gambar.
- *
- * Contoh memakai path lokal (simpan gambar di folder assets/projects/):
- *   image: "assets/projects/telco-churn.png",
- *   imageAlt: "Dashboard Power BI analisis churn pelanggan Telco",
- *
- * Contoh memakai hyperlink eksternal (Imgur / GitHub / Google Drive direct link):
- *   image: "https://example.com/screenshot-project.png",
- *   imageAlt: "Tampilan aplikasi web manajemen operasional",
- *
- * Jika dikosongkan (""), tampilan otomatis memakai visual placeholder.
- * Rekomendasi ukuran foto: 1920 x 1080 px (rasio 16:9, Full HD landscape).
- * ============================================================================
- */
 window.PROJECTS_DATA = [
   {
     id: "kimia-farma-business-performance",
-    title: "Kimia Farma Business Performance Analysis",
+    title: "Kimia Farma Business Performance Analysis (2020-2023)",
     featured: true,
     categories: ["Data Analysis"],
     awardBadge: "",
@@ -31,22 +9,27 @@ window.PROJECTS_DATA = [
     role: "Data Analyst",
     image: "images_porto/kimiafarmadashboard.png",
     imageAlt: "Kimia Farma Looker Studio dashboard preview",
+    githubUrl:
+      "https://github.com/DarleneHegan/Kimia-Farma-Business-Performance-Analysis-2020-2023",
+    dashboardUrl:
+      "https://lookerstudio.google.com/reporting/db8e0d10-2dc9-432d-9a7f-5ac11230fc68",
     summary:
-      "Evaluated multi-year pharmaceutical sales, branch ratings, and net profit margins using BigQuery SQL and Looker Studio. Surfaced regional revenue concentration and branch performance gaps for executive reporting.",
-    techStack: ["SQL (BigQuery)", "Looker Studio", "Data Modeling"],
+      "Conducted a comprehensive business performance analysis of PT Kimia Farma Tbk. (2020-2023) using BigQuery SQL and Google Looker Studio. Surfaced pandemic impacts, West Java market dominance, best-selling products, and branch rating anomalies.",
+    techStack: ["SQL (BigQuery)", "Google Looker Studio"],
     visualHighlight: "BigQuery + Looker Studio",
-    visualCaption: "Multi-year revenue, gross margin tiering, and regional branch performance analysis.",
+    visualCaption:
+      "Multi-year revenue, gross margin tiering, and regional branch performance analysis (2020-2023).",
     ndaProtected: false,
     caseStudy: {
       problem:
-        "Transaction, inventory, product, and branch tables were stored separately, making it difficult to evaluate net profit margins and branch rating vs. transaction rating gaps across provinces.",
+        "Transaction, inventory, product, and branch tables for PT Kimia Farma Tbk. (2020-2023) were stored separately, making it difficult to evaluate annual revenue trends, net sales, provincial profits, and branches with performance anomalies.",
       approach:
-        "Joined four source tables in Google BigQuery to construct an analysis table with tiered gross profit percentage rules, then built an interactive Looker Studio dashboard with year and province filters.",
+        "Processed and joined transaction, branch, inventory, and product datasets in Google BigQuery using SQL with tiered gross profit percentage rules, then built an interactive Google Looker Studio dashboard with year and province filters.",
       artifacts:
-        "BigQuery SQL transformation scripts, analytical summary dataset, and an executive Looker Studio performance dashboard.",
+        "BigQuery SQL transformation scripts, analytical summary dataset, and an executive Google Looker Studio performance dashboard.",
       impact:
-        "Provided a single view of top-performing provinces, branch rating anomalies, and revenue trends to support regional sales prioritization."
-    }
+        "Delivered strategic insights on pandemic impacts, market dominance in West Java, best-selling products, and operational improvement areas to support data-driven business decision-making.",
+    },
   },
   {
     id: "ops-productivity-tools",
@@ -57,12 +40,20 @@ window.PROJECTS_DATA = [
     year: "2026",
     role: "IT Business & System Analyst",
     image: "images_porto/Optimus.png",
-    imageAlt: "Confidential project visual withheld under NDA for Ops and Productivity Management Tools",
+    imageAlt:
+      "Confidential project visual withheld under NDA for Ops and Productivity Management Tools",
     summary:
       "Authored the Product Requirements Document and guided Agile delivery for an internal web application covering automated FTE calculation and multi-tier approvals. Executed manual functional and edge-case QA prior to user sign-off.",
-    techStack: ["PRD / Agile", "Python (Flask)", "SQLAlchemy", "Manual QA"],
+    techStack: [
+      "Python (Flask)",
+      "SQLAlchemy",
+      "HTML",
+      "Tailwind CSS",
+      "Javascript",
+    ],
     visualHighlight: "End-to-End Agile Delivery",
-    visualCaption: "Automated FTE calculation logic, dynamic time-motion parameters, and multi-tier approval flow.",
+    visualCaption:
+      "Automated FTE calculation logic, dynamic time-motion parameters, and multi-tier approval flow.",
     ndaProtected: true,
     caseStudy: {
       problem:
@@ -72,8 +63,8 @@ window.PROJECTS_DATA = [
       artifacts:
         "Structured PRD, approval workflow diagrams, Flask and SQLAlchemy web application modules, and manual functional plus edge-case QA test scenarios.",
       impact:
-        "Standardized operational capacity calculation and approval governance into one auditable internal web workflow ready for stakeholder sign-off."
-    }
+        "Standardized operational capacity calculation and approval governance into one auditable internal web workflow ready for stakeholder sign-off.",
+    },
   },
   {
     id: "sentinel-network-monitoring",
@@ -84,12 +75,14 @@ window.PROJECTS_DATA = [
     year: "2026",
     role: "System Analyst & UI Prototyper",
     image: "images_porto/Sentinel.png",
-    imageAlt: "Confidential project visual withheld under NDA for SENTINEL Network Monitoring Proposal",
+    imageAlt:
+      "Confidential project visual withheld under NDA for SENTINEL Network Monitoring Proposal",
     summary:
       "Proposed an Event-Driven Monitoring workflow and UI prototype to replace repetitive 3-hour manual verification checklists with automated anomaly alerts. Benchmarked four solution options projecting ~600 hours/month in manual effort savings.",
     techStack: ["Business Process Modeling", "Cost-Benefit Analysis"],
     visualHighlight: "~600 Hours / Month",
-    visualCaption: "Projected manual verification savings with >95% reduction in routine checklist checks.",
+    visualCaption:
+      "Projected manual verification savings with >95% reduction in routine checklist checks.",
     ndaProtected: true,
     caseStudy: {
       problem:
@@ -99,8 +92,8 @@ window.PROJECTS_DATA = [
       artifacts:
         "As-Is and To-Be process models, 4-option feasibility and cost comparison matrix, and an interactive Figma UI prototype with read-only auditor views.",
       impact:
-        "Projected >95% reduction in manual monitoring workload (~600 hours/month saved) with zero recurring third-party software licensing costs."
-    }
+        "Projected >95% reduction in manual monitoring workload (~600 hours/month saved) with zero recurring third-party software licensing costs.",
+    },
   },
   {
     id: "telco-churn",
@@ -112,22 +105,24 @@ window.PROJECTS_DATA = [
     role: "Data Analyst",
     image: "images_porto/Telcochurnanalyst.png",
     imageAlt: "Telco Customer Churn & Retention Analysis dashboard preview",
+    githubUrl: "https://github.com/DarleneHegan/Telco-Churn-Analysis",
     summary:
-      "Analyzed 7,043 customer accounts with a 26.54% churn rate to isolate contract, tenure, and billing churn drivers. Built an interactive Power BI dashboard with DAX retention metrics to prioritize high-risk cohorts.",
+      "Analyzed 7,043 telecom customer accounts with a 26.54% churn rate ($237M potential revenue loss) using Excel, SQL, and Power BI. Identified early-tenure onboarding risks, competitor-driven churn, and geographic hotspots like San Diego.",
     techStack: ["SQL", "Microsoft Excel", "Power BI (DAX)"],
-    visualHighlight: "26.54% Churn Rate",
-    visualCaption: "7,043 customer accounts segmented by contract type, tenure, and monthly charges.",
+    visualHighlight: "26.54% Churn Rate · $237M Risk",
+    visualCaption:
+      "7,043 customer accounts segmented by contract type, tenure, geography, and churn reasons.",
     ndaProtected: false,
     caseStudy: {
       problem:
-        "A telecom subscription dataset of 7,043 customer accounts showed a 26.54% overall churn rate without clear visibility into which service tiers, contract lengths, or payment behaviors drove cancellations.",
+        "A telecom subscription dataset of 7,043 customer accounts showed a 26.54% churn rate—representing up to $237M in potential revenue loss—without clear visibility into which onboarding windows, locations, or competitive factors drove cancellations.",
       approach:
-        "Cleaned and validated raw account records in SQL and Excel, engineered tenure and service-bundle cohorts, and wrote DAX measures in Power BI to compare churn rates across contract types and monthly charge bands.",
+        "Cleaned and validated raw data in Excel (deduplication, NULL handling, financial anomaly checks), calculated core KPIs (Churn Rate, Revenue Lost, Tenure Bucketing) via SQL aggregations, and built an interactive Power BI dashboard with dynamic filters.",
       artifacts:
-        "SQL cohort queries, cleaned Excel workbook, and a multi-view Power BI retention dashboard highlighting month-to-month risk segments and revenue at risk.",
+        "Cleaned Excel dataset, SQL KPI and tenure-bucketing queries, and an interactive Power BI retention dashboard highlighting vulnerable customer profiles.",
       impact:
-        "Identified month-to-month contracts and early-tenure accounts as primary churn drivers, giving retention teams concrete target segments for contract-upgrade offers."
-    }
+        "Revealed an onboarding crisis in the first 6 months (especially Month-to-Month contracts), flagged San Diego as the highest-churn city (185 cases), and showed competitor device/connection offers—not price—were the primary churn driver, guiding targeted month-3 loyalty promos and bundle upgrades.",
+    },
   },
   {
     id: "otaa-fte-monitoring-dashboard",
@@ -138,12 +133,14 @@ window.PROJECTS_DATA = [
     year: "2026",
     role: "Data & Operations Analyst",
     image: "images_porto/confidential-nda.png",
-    imageAlt: "Confidential project visual withheld under NDA for OTAA Dynamic FTE Monitoring Dashboard",
+    imageAlt:
+      "Confidential project visual withheld under NDA for OTAA Dynamic FTE Monitoring Dashboard",
     summary:
       "Cleaned and reconciled 5 employee datasets (10,000+ records each) in Microsoft Excel to fix headcount, transfer, and exit discrepancies. Delivered a refreshable FTE monitoring dashboard for monthly management reviews.",
     techStack: ["Microsoft Excel", "Power Query", "XLOOKUP", "Pivot Tables"],
     visualHighlight: "50,000+ Records Cleaned",
-    visualCaption: "5 employee datasets (10,000+ rows each) consolidated into one refreshable FTE dashboard.",
+    visualCaption:
+      "5 employee datasets (10,000+ rows each) consolidated into one refreshable FTE dashboard.",
     ndaProtected: true,
     caseStudy: {
       problem:
@@ -153,8 +150,8 @@ window.PROJECTS_DATA = [
       artifacts:
         "Automated Power Query cleaning pipeline, reconciled master lookup workbook, and refreshable monthly FTE management dashboard.",
       impact:
-        "Eliminated repetitive manual report rebuilding and gave management consistent monthly visibility into workforce capacity and allocation."
-    }
+        "Eliminated repetitive manual report rebuilding and gave management consistent monthly visibility into workforce capacity and allocation.",
+    },
   },
   // {
   //   id: "slim-document-import-module",
@@ -184,6 +181,73 @@ window.PROJECTS_DATA = [
   //   }
   // },
   {
+    id: "hotel-booking-cancellation-prediction",
+    title: "Hotel Booking Cancellation Prediction",
+    featured: false,
+    categories: ["AI/ML", "Data Analysis"],
+    awardBadge: "",
+    year: "2026",
+    role: "Data Scientist",
+    image: "images_porto/hotelbook.png",
+    imageAlt: "Hotel Booking Cancellation Prediction preview",
+    githubUrl:
+      "https://github.com/DarleneHegan/Hotel-Booking-Cancellation-Prediction",
+    summary:
+      "Developed an end-to-end XGBoost predictive analytics solution to prevent hotel revenue leakage from sudden booking cancellations. Achieved 86% accuracy, 81% precision, 71% recall, and 0.9260 AUC with threshold tuning and SHAP explainability.",
+    techStack: ["Python", "XGBoost", "SHAP", "Google Colab"],
+    visualHighlight: "0.9260 AUC · 86% Accuracy",
+    visualCaption:
+      "XGBoost cancellation classifier with threshold tuning (0.5120) and SHAP risk attribution.",
+    ndaProtected: false,
+    caseStudy: {
+      problem:
+        "Sudden hotel reservation cancellations create revenue leakage and room inventory inefficiency, leaving rooms empty without enough lead time to resell them.",
+      approach:
+        "Built an end-to-end XGBoost pipeline covering anomaly cleaning, imbalanced data handling, and risk-based feature engineering (Country & Agent Risk). Applied threshold tuning (0.5120) for proactive cancellation detection and SHAP analysis to explain key drivers such as Lead Time and Agent Risk.",
+      artifacts:
+        "Trained model artifact (hotel_cancellation_prediction_model.pkl), modular train_model.py script, technical README documentation, Confusion Matrix, ROC Curve, and SHAP Summary Plot.",
+      impact:
+        "Achieved 86% Accuracy, 81% Precision, 71% Recall, and 0.9260 AUC. Delivered actionable recommendations including non-refundable deposit policies for long lead-time or high-risk agent bookings, measured overbooking strategies, and tracking positive commitment signals like parking or special requests.",
+    },
+  },
+  {
+    id: "personality-prediction-app",
+    title:
+      "Building a Personality Prediction App using Machine Learning & Streamlit",
+    featured: false,
+    categories: ["AI/ML"],
+    awardBadge: "",
+    year: "2025",
+    role: "Data Scientist",
+    image: "images_porto/personality.png",
+    imageAlt: "Personality Prediction Streamlit web application preview",
+    githubUrl:
+      "https://github.com/DarleneHegan/Building-a-Personality-Prediction-App-using-Machine-Learning-Streamlit",
+    summary:
+      "Implemented a machine learning classification pipeline on 2,900 behavioral samples to predict Introvert vs. Extrovert personality types, achieving 93% accuracy with SVM and deploying the model as an interactive Streamlit app.",
+    techStack: [
+      "Python",
+      "Scikit-Learn",
+      "XGBoost",
+      "Streamlit",
+      "Google Colab",
+    ],
+    visualHighlight: "93% Accuracy (SVM)",
+    visualCaption:
+      "Behavioral classification comparing 4 ML algorithms and deployed via Streamlit.",
+    ndaProtected: false,
+    caseStudy: {
+      problem:
+        "Needed to determine whether everyday social behavior patterns can reliably classify personality types (Introvert vs. Extrovert) and make predictions accessible through an interactive interface.",
+      approach:
+        "Prepared a 2,900-sample Kaggle dataset (7 behavioral features, 1 target) through cleaning, encoding, and scaling, conducted EDA comparing introvert vs. extrovert social habits, and benchmarked Logistic Regression, Support Vector Machine (SVM), Random Forest, and XGBoost.",
+      artifacts:
+        "EDA and model-benchmarking notebook in Google Colab, trained SVM classifier, and an interactive Streamlit web application for real-time behavioral input and prediction.",
+      impact:
+        "Support Vector Machine (SVM) emerged as the top performer with 93% accuracy, 91% precision, 93% recall, and 92% F1-score, confirming social behavior as a strong predictor and delivering instant predictions via Streamlit.",
+    },
+  },
+  {
     id: "youth-microfound-business-plan",
     title: "Andalan",
     featured: false,
@@ -197,7 +261,8 @@ window.PROJECTS_DATA = [
       "Developed a national competition business plan covering market sizing, operational execution roadmap, and unit economics. Awarded Best Execution Confidence at the 2026 competition series.",
     techStack: ["Business Model Canvas", "Financial Modeling", "Pitch Deck"],
     visualHighlight: "Best Execution Confidence",
-    visualCaption: "National Business Plan Competition Series 2026 award recipient.",
+    visualCaption:
+      "National Business Plan Competition Series 2026 award recipient.",
     ndaProtected: false,
     caseStudy: {
       problem:
@@ -207,8 +272,8 @@ window.PROJECTS_DATA = [
       artifacts:
         "Full business proposal document, financial projection workbook, and executive pitch deck.",
       impact:
-        "Recognized with the Best Execution Confidence award in the Youth Microfound National Business Plan Competition Series 2026."
-    }
+        "Recognized with the Best Execution Confidence award in the Youth Microfound National Business Plan Competition Series 2026.",
+    },
   },
   {
     id: "shecodes-society-batch-3",
@@ -224,7 +289,8 @@ window.PROJECTS_DATA = [
       "Collaborated in the Digital Leadership Academy to define a user-centered digital product concept, user flows, and clickable Figma screens. Named Group Winner of SheCodes Society Batch 3 (2026).",
     techStack: ["Figma", "User Flow", "Product Strategy"],
     visualHighlight: "Group Winner (2026)",
-    visualCaption: "Digital Leadership Academy, SheCodes Society Batch 3 winning team project.",
+    visualCaption:
+      "Digital Leadership Academy, SheCodes Society Batch 3 winning team project.",
     ndaProtected: false,
     caseStudy: {
       problem:
@@ -234,8 +300,8 @@ window.PROJECTS_DATA = [
       artifacts:
         "Product brief, user journey diagrams, Figma UI prototype, and final presentation deck.",
       impact:
-        "Won Group Winner at the Digital Leadership Academy, SheCodes Society Batch 3 (2026)."
-    }
+        "Won Group Winner at the Digital Leadership Academy, SheCodes Society Batch 3 (2026).",
+    },
   },
   {
     id: "ericsson-hackathon-prototype",
@@ -260,40 +326,12 @@ window.PROJECTS_DATA = [
         "Defined target user personas, narrowed the scope to a single high-impact workflow, and built a clickable prototype backed by a clear implementation roadmap.",
       artifacts:
         "Problem framing canvas, clickable Figma prototype, and hackathon pitch deck.",
-      impact:
-        "Advanced to Top 30 Finalist in the Ericsson Hackathon 2025."
-    }
-  },
-  {
-    id: "samsung-solve-for-tomorrow",
-    title: "Samsung Solve for Tomorrow Concept",
-    featured: false,
-    categories: ["Business Plan"],
-    awardBadge: "Semifinalist",
-    year: "2025",
-    role: "Research & Concept Lead",
-    image: "",
-    imageAlt: "Samsung Solve for Tomorrow concept preview",
-    summary:
-      "Formulated a STEM-driven community impact proposal combining structured problem research, feasibility analysis, and implementation planning. Reached Semifinalist stage in Samsung Solve for Tomorrow 2025.",
-    techStack: ["Design Thinking", "Problem Research", "Proposal Writing"],
-    visualHighlight: "Semifinalist (2025)",
-    visualCaption: "Semifinalist proposal in Samsung Solve for Tomorrow 2025.",
-    ndaProtected: false,
-    caseStudy: {
-      problem:
-        "Required a grounded, practical technology concept addressing a measurable local social challenge with clear adoption feasibility.",
-      approach:
-        "Conducted structured problem research, mapped stakeholder constraints, and authored an implementation-focused proposal following Design Thinking stages.",
-      artifacts:
-        "Research summary, solution architecture overview, and semifinalist pitch submission.",
-      impact:
-        "Selected as Semifinalist in Samsung Solve for Tomorrow 2025."
-    }
+      impact: "Advanced to Top 30 Finalist in the Ericsson Hackathon 2025.",
+    },
   },
   {
     id: "idcamp-ml-capstone",
-    title: "IDCamp Machine Learning Capstone Project",
+    title: "Garbage Classification with MobileNetV2",
     featured: false,
     categories: ["AI/ML"],
     awardBadge: "",
@@ -305,7 +343,8 @@ window.PROJECTS_DATA = [
       "Built an end-to-end Python data preprocessing and supervised machine learning workflow as part of the Dicoding IDCamp Data Analysis and Machine Learning certification track.",
     techStack: ["Python", "Pandas", "NumPy", "Scikit-Learn"],
     visualHighlight: "Python ML Pipeline",
-    visualCaption: "Exploratory data analysis, feature preprocessing, model training, and evaluation.",
+    visualCaption:
+      "Exploratory data analysis, feature preprocessing, model training, and evaluation.",
     ndaProtected: false,
     caseStudy: {
       problem:
@@ -315,7 +354,98 @@ window.PROJECTS_DATA = [
       artifacts:
         "Reproducible Python notebook covering EDA, preprocessing pipeline, model comparison, and evaluation metrics.",
       impact:
-        "Completed the Dicoding IDCamp Data Analysis and Machine Learning certification requirements with verified passing evaluations."
-    }
-  }
+        "Completed the Dicoding IDCamp Data Analysis and Machine Learning certification requirements with verified passing evaluations.",
+    },
+  },
+  {
+    id: "uber-data-analytic-dashboard",
+    title: "Uber Data Analytic and Dashboard",
+    featured: false,
+    categories: ["Data Analysis"],
+    awardBadge: "",
+    year: "2025",
+    role: "Data Analyst",
+    image: "",
+    imageAlt: "Uber Data Analytic and Power BI Dashboard preview",
+    githubUrl:
+      "https://github.com/DarleneHegan/Uber-Data-Analytic-and-Dashboard",
+    dashboardUrl:
+      "https://app.powerbi.com/groups/me/reports/66a6e15b-b545-4444-85cf-ac5aec892304/ddc06252b3835748597f?experience=power-bi",
+    summary:
+      "Developed an end-to-end ride analytics workflow in Python and Power BI to uncover patterns in Uber ride demand, cancellation rates, and customer behavior, transforming raw trip data into an interactive KPI dashboard.",
+    techStack: ["Python", "Google Colab", "Power BI"],
+    visualHighlight: "Python EDA + Power BI",
+    visualCaption:
+      "Interactive KPI dashboard tracking ride demand, cancellations, and customer behavior.",
+    ndaProtected: false,
+    caseStudy: {
+      problem:
+        "Raw Uber ride transaction logs lacked structured visibility into demand fluctuations, cancellation drivers, and rider behavior needed for operational optimization.",
+      approach:
+        "Collaborated with Aullya Nadine Kuswandi to perform in-depth Exploratory Data Analysis (EDA) in Python (Google Colab) on ride demand, cancellations, and customer patterns, then translated key metrics into an interactive Power BI dashboard.",
+      artifacts:
+        "Python EDA notebook in Google Colab, cleaned analytical dataset, and a live interactive Power BI KPI dashboard.",
+      impact:
+        "Converted raw ride data into clear visual KPIs that help stakeholders monitor demand trends, diagnose cancellations, and support strategic operational improvements.",
+    },
+  },
+  {
+    id: "financial-risk-loan-approval",
+    title: "Financial Risk for Loan Approval",
+    featured: false,
+    categories: ["AI/ML"],
+    awardBadge: "",
+    year: "2026",
+    role: "Data Scientist",
+    image: "",
+    imageAlt: "Financial Risk for Loan Approval classification model preview",
+    githubUrl:
+      "https://github.com/DarleneHegan/Financial-Risk-for-Loan-Approval",
+    summary:
+      "Built a CatBoost classification model to predict loan approval risk and minimize financial losses, achieving 96% overall accuracy and 93% risk-detection recall while isolating the top 5 credit approval drivers.",
+    techStack: ["Python", "CatBoost", "Google Colab"],
+    visualHighlight: "96% Accuracy · 93% Recall",
+    visualCaption:
+      "CatBoost credit risk classifier with leakage-free feature engineering and risk factor analysis.",
+    ndaProtected: false,
+    caseStudy: {
+      problem:
+        "Inconsistent manual credit evaluations expose lenders to preventable default losses when high-risk loan applicants are approved without systematic risk scoring.",
+      approach:
+        "Executed a 7-step ML workflow on historical loan application data: 80/20 train-test split, exploratory data analysis, feature engineering (cleaning, categorical encoding, and data-leakage removal), and CatBoost Classifier training to predict LoanApproved (1 Approved, 0 Rejected).",
+      artifacts:
+        "End-to-end Google Colab notebook, leakage-free feature pipeline, optimized CatBoost classification model, and feature-importance breakdown.",
+      impact:
+        "Achieved 96% Overall Accuracy, 93% Recall (catching 93% of high-risk applicants), 90% Precision, and 91% F1-Score, identifying Debt-to-Income Ratio, Interest Rate, Monthly Income, Net Worth, and Credit History Length as the top 5 approval drivers.",
+    },
+  },
+  {
+    id: "supermarket-store-analysis",
+    title: "Supermarket Store Analysis",
+    featured: false,
+    categories: ["Data Analysis"],
+    awardBadge: "",
+    year: "2026",
+    role: "Data Analyst",
+    image: "",
+    imageAlt: "Supermarket Sales Performance Excel Dashboard preview",
+    githubUrl: "https://github.com/DarleneHegan",
+    summary:
+      "Analyzed 1,000+ supermarket transactions across three branches (Yangon, Naypyitaw, Mandalay) in Microsoft Excel, transforming raw sales logs into an interactive Pivot Chart and Slicer dashboard for revenue and peak-hour tracking.",
+    techStack: ["Microsoft Excel", "Pivot Tables", "Pivot Charts", "Slicers"],
+    visualHighlight: "1,000+ Transactions · 3 Branches",
+    visualCaption:
+      "Interactive Excel dashboard monitoring revenue, gross income, peak hours, and product lines.",
+    ndaProtected: false,
+    caseStudy: {
+      problem:
+        "Raw supermarket transaction logs across three branches (Yangon, Naypyitaw, Mandalay) had inconsistent currency and margin formatting and lacked a consolidated view of peak shopping hours, product line profitability, and customer ratings.",
+      approach:
+        "Standardized USD currency fields and calibrated Gross Margin (4.76%), transformed operational timestamps into rounded hours for peak-hour analysis, aggregated Total Revenue, Gross Income, and customer metrics via Pivot Tables, and linked Line, Bar, and Donut Pivot Charts with dynamic Slicers (Report Connections).",
+      artifacts:
+        "Cleaned Excel dataset (Kaggle Supermarket Sales Dataset), multi-table Pivot aggregation sheets, and an interactive Supermarket Sales Performance Dashboard.",
+      impact:
+        "Enabled real-time monitoring of branch financial performance, customer satisfaction ratings, peak operational hours, and top-performing product lines to support data-driven retail decisions.",
+    },
+  },
 ];

@@ -54,7 +54,9 @@
 
   /* ---------- 2. Scroll Spy for Landing Page Navbar ---------- */
   function initScrollSpy() {
-    const navLinks = Array.from(document.querySelectorAll(".nav-link[data-section]"));
+    const navLinks = Array.from(
+      document.querySelectorAll(".nav-link[data-section]"),
+    );
     if (!navLinks.length || !("IntersectionObserver" in window)) return;
 
     const sections = navLinks
@@ -85,7 +87,7 @@
           }
         });
       },
-      { rootMargin: "-25% 0px -60% 0px", threshold: 0.01 }
+      { rootMargin: "-25% 0px -60% 0px", threshold: 0.01 },
     );
 
     sections.forEach(function (section) {
@@ -101,7 +103,7 @@
     const roles = [
       "Data Analyst",
       "IT Business & System Analyst",
-      "Aspiring AI & Software Developer"
+      "Aspiring AI Engineer",
     ];
 
     const prefersReduced =
@@ -175,7 +177,7 @@
             announce(
               ok
                 ? "Email copied: " + email
-                : "Copy failed. Please copy manually: " + email
+                : "Copy failed. Please copy manually: " + email,
             );
           });
       } else {
@@ -183,7 +185,7 @@
         announce(
           ok
             ? "Email copied: " + email
-            : "Copy failed. Please copy manually: " + email
+            : "Copy failed. Please copy manually: " + email,
         );
       }
     });
@@ -219,11 +221,12 @@
       }
 
       feedback.classList.remove("form-feedback--error");
-      feedback.textContent = "Opening your email client to send this message...";
+      feedback.textContent =
+        "Opening your email client to send this message...";
 
       const subject = encodeURIComponent("Portfolio Inquiry from " + name);
       const body = encodeURIComponent(
-        "Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message
+        "Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message,
       );
       window.location.href =
         "mailto:darlene.prawira@gmail.com?subject=" + subject + "&body=" + body;
@@ -235,7 +238,9 @@
     const container = document.querySelector("[data-experience-list]");
     if (!container) return;
 
-    const experiences = Array.isArray(window.EXPERIENCE_DATA) ? window.EXPERIENCE_DATA : null;
+    const experiences = Array.isArray(window.EXPERIENCE_DATA)
+      ? window.EXPERIENCE_DATA
+      : null;
 
     if (!experiences) {
       container.innerHTML =
@@ -257,14 +262,15 @@
 
     container.innerHTML = experiences
       .map(function (item, index) {
-        const reverseClass = index % 2 === 1 ? " experience-layout--reverse" : "";
+        const reverseClass =
+          index % 2 === 1 ? " experience-layout--reverse" : "";
         const mediaHtml = item.image
-          ? '<div class="timeline-media">' +
+          ? '<div class="timeline-media timeline-media--has-img">' +
             '<img src="' +
             escapeHTML(item.image) +
             '" alt="' +
             escapeHTML(item.imageAlt || item.company || item.role) +
-            '" width="1200" height="900" loading="lazy">' +
+            '" loading="lazy">' +
             "</div>"
           : '<div class="timeline-media">' +
             '<span class="timeline-media__placeholder">[EXPERIENCE PHOTO PLACEHOLDER]</span>' +
@@ -281,8 +287,8 @@
         const categories = Array.isArray(item.categories)
           ? item.categories
           : item.category
-          ? [item.category]
-          : [];
+            ? [item.category]
+            : [];
 
         const categoryHtml = categories.length
           ? '<div class="experience-tags">' +
@@ -329,7 +335,9 @@
     const container = document.querySelector("[data-awards-list]");
     if (!container) return;
 
-    const awards = Array.isArray(window.AWARDS_DATA) ? window.AWARDS_DATA : null;
+    const awards = Array.isArray(window.AWARDS_DATA)
+      ? window.AWARDS_DATA
+      : null;
 
     if (!awards) {
       container.innerHTML =
@@ -390,7 +398,7 @@
       .join("");
   }
 
-  /* ---------- 4e. Certifications Compact Grid Renderer (up to 20: 10 top + 10 bottom) ---------- */
+  /* ---------- 4e. Certifications Grid Renderer (3 columns per row, clickable cards) ---------- */
   function initCertificationsGrid() {
     const container = document.querySelector("[data-certifications-grid]");
     if (!container) return;
@@ -417,36 +425,34 @@
       return;
     }
 
-    const visibleCerts = certs.slice(0, 20);
-
-    container.innerHTML = visibleCerts
+    container.innerHTML = certs
       .map(function (cert) {
-        const mediaHtml = cert.image
-          ? '<div class="cert-mini-card__media cert-mini-card__media--has-img">' +
-            '<img src="' +
-            escapeHTML(cert.image) +
-            '" alt="' +
-            escapeHTML(cert.imageAlt || cert.title) +
-            '" width="800" height="600" loading="lazy">' +
-            "</div>"
-          : '<div class="cert-mini-card__media">' +
-            '<span class="cert-mini-card__placeholder">[CERT IMAGE]</span>' +
-            "</div>";
-
-        return (
-          '<article class="cert-mini-card">' +
-          mediaHtml +
-          '<p class="cert-mini-card__issuer">' +
+        const innerHtml =
+          '<div class="cert-mini-card__top">' +
+          '<span class="cert-mini-card__issuer">' +
           escapeHTML(cert.issuer || "") +
-          "</p>" +
+          "</span>" +
+          '<span class="cert-mini-card__year">' +
+          escapeHTML(cert.year || "") +
+          "</span>" +
+          "</div>" +
           '<h3 class="cert-mini-card__title">' +
           escapeHTML(cert.title || "") +
-          "</h3>" +
-          '<p class="cert-mini-card__year">' +
-          escapeHTML(cert.year || "") +
-          "</p>" +
-          "</article>"
-        );
+          "</h3>";
+
+        if (cert.url) {
+          return (
+            '<a class="cert-mini-card cert-mini-card--link" href="' +
+            escapeHTML(cert.url) +
+            '" target="_blank" rel="noopener noreferrer" aria-label="' +
+            escapeHTML((cert.title || "Certification") + " - " + (cert.issuer || "")) +
+            '">' +
+            innerHtml +
+            "</a>"
+          );
+        }
+
+        return '<article class="cert-mini-card">' + innerHtml + "</article>";
       })
       .join("");
   }
@@ -456,7 +462,9 @@
     const container = document.querySelector("[data-featured-list]");
     if (!container) return;
 
-    const projects = Array.isArray(window.PROJECTS_DATA) ? window.PROJECTS_DATA : null;
+    const projects = Array.isArray(window.PROJECTS_DATA)
+      ? window.PROJECTS_DATA
+      : null;
 
     if (!projects) {
       container.innerHTML =
@@ -484,17 +492,23 @@
 
     container.innerHTML = featured
       .map(function (project) {
-        const categories = Array.isArray(project.categories) ? project.categories : [];
+        const categories = Array.isArray(project.categories)
+          ? project.categories
+          : [];
         const categoryBadges =
           categories.length > 1
             ? '<div class="archive-card__tags">' +
               categories
                 .map(function (cat) {
-                  return '<span class="tag-pill">' + escapeHTML(cat) + "</span>";
+                  return (
+                    '<span class="tag-pill">' + escapeHTML(cat) + "</span>"
+                  );
                 })
                 .join("") +
               "</div>"
-            : '<span class="tag-pill">' + escapeHTML(categories[0] || "Project") + "</span>";
+            : '<span class="tag-pill">' +
+              escapeHTML(categories[0] || "Project") +
+              "</span>";
 
         const visualContent = project.image
           ? '<div class="project-visual-top">' +
@@ -570,10 +584,14 @@
     const grid = document.querySelector("[data-archive-grid]");
     const countEl = document.querySelector("[data-filter-count]");
     const stateContainer = document.querySelector("[data-archive-state]");
-    const filterButtons = Array.from(document.querySelectorAll("[data-filter-category]"));
+    const filterButtons = Array.from(
+      document.querySelectorAll("[data-filter-category]"),
+    );
     if (!grid || !filterButtons.length) return;
 
-    const projects = Array.isArray(window.PROJECTS_DATA) ? window.PROJECTS_DATA : null;
+    const projects = Array.isArray(window.PROJECTS_DATA)
+      ? window.PROJECTS_DATA
+      : null;
 
     // R-27: Explicit error state if dataset failed to load
     if (!projects) {
@@ -662,7 +680,9 @@
             .join("");
 
           const awardHtml = project.awardBadge
-            ? '<span class="award-badge">' + escapeHTML(project.awardBadge) + "</span>"
+            ? '<span class="award-badge">' +
+              escapeHTML(project.awardBadge) +
+              "</span>"
             : "";
 
           const stackHtml = project.techStack
@@ -731,7 +751,9 @@
     const mount = document.querySelector("[data-project-detail]");
     if (!mount) return;
 
-    const projects = Array.isArray(window.PROJECTS_DATA) ? window.PROJECTS_DATA : null;
+    const projects = Array.isArray(window.PROJECTS_DATA)
+      ? window.PROJECTS_DATA
+      : null;
 
     if (!projects) {
       mount.innerHTML =
@@ -770,7 +792,9 @@
       .join("");
 
     const awardHtml = project.awardBadge
-      ? '<span class="award-badge">' + escapeHTML(project.awardBadge) + "</span>"
+      ? '<span class="award-badge">' +
+        escapeHTML(project.awardBadge) +
+        "</span>"
       : "";
 
     const ndaHtml = project.ndaProtected
@@ -804,6 +828,25 @@
         "</div>" +
         "</section>";
 
+    const detailLinks = [];
+    if (project.githubUrl) {
+      detailLinks.push(
+        '<a class="btn-primary" href="' +
+          escapeHTML(project.githubUrl) +
+          '" target="_blank" rel="noopener noreferrer"><span>View on GitHub</span><span aria-hidden="true">&#8599;</span></a>',
+      );
+    }
+    if (project.dashboardUrl) {
+      detailLinks.push(
+        '<a class="btn-secondary" href="' +
+          escapeHTML(project.dashboardUrl) +
+          '" target="_blank" rel="noopener noreferrer"><span>Live Dashboard</span><span aria-hidden="true">&#8599;</span></a>',
+      );
+    }
+    const detailLinksHtml = detailLinks.length
+      ? '<div class="detail-links">' + detailLinks.join("") + "</div>"
+      : "";
+
     mount.innerHTML =
       '<header class="detail-header">' +
       '<div class="archive-card__tags" style="margin-bottom: 16px;">' +
@@ -827,6 +870,7 @@
       escapeHTML(project.techStack.join(", ")) +
       "</p></div>" +
       "</div>" +
+      detailLinksHtml +
       "</header>" +
       detailVisualHtml +
       ndaHtml +

@@ -31,21 +31,21 @@ window.EXPERIENCE_DATA = [
     imageAlt: "Documentation during internship at PT Bank CIMB Niaga Tbk",
     bullets: [
       "Conducted ethnographic and time-motion studies across 50+ operational activities in 5 IT Infrastructure & Operations units, uncovering an average productivity rate of 110.9% and identifying 3 overworked units (>110%).",
-      "Served as the analytical liaison between Operations and IT teams to formulate business requirements, standardize operational governance, and design internal dashboard and web application solutions."
-    ]
+      "Served as the analytical liaison between Operations and IT teams to formulate business requirements, standardize operational governance, and design internal dashboard and web application solutions.",
+    ],
   },
-  {
-    categories: ["Organization"],
-    role: "Event Organizer",
-    company: "Google Developer Groups on Campus Binus Online",
-    period: "Nov 2025 - Present",
-    image: "images_exp/Cimbniaga.jpeg",
-    imageAlt: "Documentation during internship at PT Bank CIMB Niaga Tbk",
-    bullets: [
-      "Conducted ethnographic and time-motion studies across 50+ operational activities in 5 IT Infrastructure & Operations units, uncovering an average productivity rate of 110.9% and identifying 3 overworked units (>110%).",
-      "Served as the analytical liaison between Operations and IT teams to formulate business requirements, standardize operational governance, and design internal dashboard and web application solutions."
-    ]
-  },
+  // {
+  //   categories: ["Organization"],
+  //   role: "Event Organizer",
+  //   company: "Google Developer Groups on Campus Binus Online",
+  //   period: "Nov 2025 - Present",
+  //   image: "images_exp/Cimbniaga.jpeg",
+  //   imageAlt: "Documentation during internship at PT Bank CIMB Niaga Tbk",
+  //   bullets: [
+  //     "Conducted ethnographic and time-motion studies across 50+ operational activities in 5 IT Infrastructure & Operations units, uncovering an average productivity rate of 110.9% and identifying 3 overworked units (>110%).",
+  //     "Served as the analytical liaison between Operations and IT teams to formulate business requirements, standardize operational governance, and design internal dashboard and web application solutions."
+  //   ]
+  // },
   {
     categories: ["Organization"],
     role: "Education Content",
@@ -55,7 +55,7 @@ window.EXPERIENCE_DATA = [
     imageAlt: "Documentation during internship at PT Bank CIMB Niaga Tbk",
     bullets: [
       "Conducted ethnographic and time-motion studies across 50+ operational activities in 5 IT Infrastructure & Operations units, uncovering an average productivity rate of 110.9% and identifying 3 overworked units (>110%).",
-      "Served as the analytical liaison between Operations and IT teams to formulate business requirements, standardize operational governance, and design internal dashboard and web application solutions."
-    ]
+      "Served as the analytical liaison between Operations and IT teams to formulate business requirements, standardize operational governance, and design internal dashboard and web application solutions.",
+    ],
   },
 ];

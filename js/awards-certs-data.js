@@ -1,36 +1,3 @@
-/**
- * Honor & Awards + Certifications Datasets
- *
- * ============================================================================
- * 1. TEMPLATE CARA MENAMBAH HONOR & AWARDS BARU:
- * Salin blok di bawah ke dalam array window.AWARDS_DATA.
- * Urutan gambar kiri/kanan akan bergantian otomatis (ganjil: gambar kiri,
- * genap: gambar kanan).
- *
- * ,{
- *   year: "2026",
- *   title: "Nama Penghargaan",
- *   issuer: "Nama Penyelenggara",
- *   description: "Penjelasan singkat mengenai penghargaan atau kompetisi.",
- *   image: "images_porto/nama-foto-award.jpg", // Kosongkan "" jika belum ada foto
- *   imageAlt: "Dokumentasi atau sertifikat penghargaan"
- * }
- *
- * ============================================================================
- * 2. TEMPLATE CARA MENAMBAH CERTIFICATIONS BARU (Kapasitas maks. 20 kotak:
- *    baris atas 10 kotak, baris bawah 10 kotak di layar desktop):
- * Salin blok di bawah ke dalam array window.CERTIFICATIONS_DATA.
- *
- * ,{
- *   image: "images_porto/nama-sertifikat.jpg", // Kosongkan "" jika belum ada gambar
- *   imageAlt: "Sertifikat Nama Sertifikasi",
- *   issuer: "Nama Penyelenggara",
- *   title: "Nama Sertifikasi",
- *   year: "2026"
- * }
- * ============================================================================
- */
-
 window.AWARDS_DATA = [
   {
     year: "2026",
@@ -39,7 +6,8 @@ window.AWARDS_DATA = [
     description:
       "Awarded top winning group for formulating a user-centered digital product strategy, structured user flows, and an actionable Figma interface prototype.",
     image: "images_honor/shecodes.jpg",
-    imageAlt: "Group Winner award at Digital Leadership Academy SheCodes Society Batch 3"
+    imageAlt:
+      "Group Winner award at Digital Leadership Academy SheCodes Society Batch 3",
   },
   {
     year: "2026",
@@ -48,46 +16,111 @@ window.AWARDS_DATA = [
     description:
       "Recognized at the national competition series for delivering a realistic operational execution roadmap, phased milestones, and a defensible financial model.",
     image: "images_honor/BEC BPLAN.jpg",
-    imageAlt: "Best Execution Confidence certificate from Youth Microfound National Business Plan Competition"
-  },
-  {
-    year: "2025",
-    title: "Top 30 Finalist Hackathon",
-    issuer: "Ericsson Hackathon",
-    description:
-      "Selected among the Top 30 teams nationwide for designing a connectivity-enabled operational workflow concept and rapid UI prototype under tight sprint constraints.",
-    image: "",
-    imageAlt: "Top 30 Finalist recognition at Ericsson Hackathon 2025"
+    imageAlt:
+      "Best Execution Confidence certificate from Youth Microfound National Business Plan Competition",
   },
 ];
 
+/**
+ * Certifications Data
+ * Isi `url` dengan link sertifikat (mis. Dicoding, HackerRank, Credly, Google Drive).
+ * Jika `url` diisi, kartu sertifikasi bisa diklik dan membuka link di tab baru.
+ */
 window.CERTIFICATIONS_DATA = [
   {
-    image: "",
-    imageAlt: "HackerRank SQL Basic certificate",
+    issuer: "NVIDIA",
+    title: "Fundamentals of Deep Learning",
+    year: "Feb 2025",
+    url: "https://learn.nvidia.com/certificates?id=ZeWJ4O8HRt6QfEDugFHS0g",
+  },
+  {
+    issuer: "NVIDIA",
+    title: "Efficient Large Language Model (LLM) Customization",
+    year: "Mei 2025",
+    url: "https://learn.nvidia.com/certificates?id=EfkWlrNkTzWO702qmIFURg",
+  },
+  {
+    issuer: "NVIDIA",
+    title: "Building RAG Agents with LLMs",
+    year: "Feb 2025",
+    url: "https://learn.nvidia.com/certificates?id=JvIcO5MmTJaBWafrp9jfZQ",
+  },
+  {
     issuer: "HackerRank",
     title: "SQL (Basic)",
-    year: "2026"
+    year: "2026",
+    url: "https://www.hackerrank.com/certificates/655b8daed714",
   },
   {
-    image: "",
-    imageAlt: "Dicoding Belajar Data Analysis Pemula certificate",
-    issuer: "Dicoding Indonesia",
-    title: "Belajar Data Analysis Pemula",
-    year: "2025"
+    issuer: "Microsoft",
+    title: "Microsoft Certified: Azure AI Fundamentals",
+    year: "",
+    url: "",
   },
   {
-    image: "",
-    imageAlt: "Dicoding Belajar Machine Learning Pemula certificate",
-    issuer: "Dicoding Indonesia",
+    issuer: "IBM",
+    title: "Data Classification and Summarization Using IBM Granite",
+    year: "",
+    url: "",
+  },
+  {
+    issuer: "Dicoding",
+    title: "Membangun Aplikasi Gen AI dengan Microsoft Azure",
+    year: "",
+    url: "",
+  },
+  {
+    issuer: "Dicoding",
+    title: "Belajar Penerapan Data Science dengan Microsoft Fabric",
+    year: "",
+    url: "",
+  },
+  {
+    issuer: "Dicoding",
+    title: "Belajar Fundamental Deep Learning",
+    year: "",
+    url: "",
+  },
+  {
+    issuer: "Dicoding",
     title: "Belajar Machine Learning Pemula",
-    year: "2025"
+    year: "",
+    url: "",
   },
   {
-    image: "",
-    imageAlt: "Dicoding Belajar Fundamental Pemrosesan Data certificate",
-    issuer: "Dicoding Indonesia",
+    issuer: "Dicoding",
     title: "Belajar Fundamental Pemrosesan Data",
-    year: "2025"
-  }
+    year: "",
+    url: "",
+  },
+  {
+    issuer: "Dicoding",
+    title: "Belajar Dasar Data Science",
+    year: "",
+    url: "",
+  },
+  {
+    issuer: "Dicoding",
+    title: "Belajar Dasar Structured Query Language",
+    year: "",
+    url: "",
+  },
+  {
+    issuer: "Dicoding",
+    title: "Memulai Pemrograman dengan Python",
+    year: "",
+    url: "",
+  },
+  {
+    issuer: "Dicoding",
+    title: "Belajar Data Analisis dengan Python",
+    year: "",
+    url: "",
+  },
+  {
+    issuer: "Dicoding",
+    title: "Belajar Dasar AI",
+    year: "",
+    url: "",
+  },
 ];
