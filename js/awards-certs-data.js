@@ -4,7 +4,7 @@ window.AWARDS_DATA = [
     title: "Group Winner of Digital Leadership Academy",
     issuer: "Academy of SheCodes Society Batch 3",
     description:
-      "Awarded top winning group for formulating a user-centered digital product strategy, structured user flows, and an actionable Figma interface prototype.",
+      "Won Group Winner with SISTER – Women App by synthesizing real user pain points into a clear value proposition, prioritizing MVP scope, and translating structured user journeys into clickable Figma prototypes and an executive pitch deck within the academy sprint.",
     image: "images_honor/shecodes.jpg",
     imageAlt:
       "Group Winner award at Digital Leadership Academy SheCodes Society Batch 3",
@@ -14,7 +14,7 @@ window.AWARDS_DATA = [
     title: "Best Execution Confidence",
     issuer: "Youth Microfound National Business Plan Competition Series",
     description:
-      "Recognized at the national competition series for delivering a realistic operational execution roadmap, phased milestones, and a defensible financial model.",
+      "Awarded for the Andalan business plan, recognized by national judges for its practical go-to-market strategy, phased operational milestones, validated pricing and unit economics, and stress-tested financial projections ready for real-world execution.",
     image: "images_honor/BEC BPLAN.jpg",
     imageAlt:
       "Best Execution Confidence certificate from Youth Microfound National Business Plan Competition",
