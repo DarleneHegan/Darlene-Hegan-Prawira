@@ -890,11 +890,126 @@
       "</section>";
   }
 
+  /* ---------- 3b. Hero Dynamic Stats (Projects & Certifications) ---------- */
+  function initHeroStats() {
+    const projectsEl = document.querySelector("[data-stat-projects]");
+    const certsEl = document.querySelector("[data-stat-certifications]");
+
+    if (projectsEl && Array.isArray(window.PROJECTS_DATA)) {
+      projectsEl.innerHTML =
+        escapeHTML(String(window.PROJECTS_DATA.length)) +
+        '<span class="hero-stat__plus">+</span>';
+    }
+
+    if (certsEl && Array.isArray(window.CERTIFICATIONS_DATA)) {
+      certsEl.innerHTML =
+        escapeHTML(String(window.CERTIFICATIONS_DATA.length)) +
+        '<span class="hero-stat__plus">+</span>';
+    }
+  }
+
+  /* ---------- 7. Smooth Entrance & Scroll-Triggered Reveal ---------- */
+  function initScrollReveal() {
+    const prefersReduced =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || !("IntersectionObserver" in window)) return;
+
+    document.documentElement.classList.add("has-reveal");
+
+    function prepareElement(el, delayMs, useScale) {
+      if (!el || el.classList.contains("reveal-item")) return;
+      el.classList.add("reveal-item");
+      if (useScale) el.classList.add("reveal-item--scale");
+      if (delayMs > 0) {
+        el.style.setProperty("--reveal-delay", delayMs + "ms");
+      }
+    }
+
+    function revealElement(el) {
+      if (!el) return;
+      el.classList.add("is-visible");
+      const cleanup = function () {
+        el.classList.remove("reveal-item", "reveal-item--scale", "is-visible");
+        el.style.removeProperty("--reveal-delay");
+      };
+      const delay = parseInt(el.style.getPropertyValue("--reveal-delay"), 10) || 0;
+      window.setTimeout(cleanup, 1150 + delay);
+    }
+
+    // Scroll-triggered elements below the fold (only animate when scrolled into view;
+    // navbar & hero entrance are handled via CSS @keyframes on every load/refresh)
+    const scrollTargets = [];
+
+    function registerGroup(selector, staggerMs, maxDelayMs, useScale) {
+      const nodes = Array.from(document.querySelectorAll(selector));
+      nodes.forEach(function (el, idx) {
+        const delay = Math.min(idx * (staggerMs || 0), maxDelayMs || 360);
+        prepareElement(el, delay, useScale);
+        scrollTargets.push(el);
+      });
+    }
+
+    // Section headers & split titles
+    registerGroup(".section .section-header-block", 0, 0, false);
+    registerGroup(".section .editorial-split > div:first-child", 0, 0, false);
+
+    // About Me
+    registerGroup("#about .lead-copy, #about .body-copy", 80, 160, false);
+    registerGroup("#about .capability-card", 95, 285, false);
+
+    // Experience, Featured Projects, Awards
+    registerGroup("#experience .experience-layout", 0, 0, false);
+    registerGroup("#projects .featured-row", 0, 0, false);
+    registerGroup("#projects .featured-footer-cta", 0, 0, false);
+    registerGroup("#awards .award-row", 0, 0, false);
+
+    // Skills groups
+    registerGroup("#tech-stack .stack-groups > div", 85, 255, false);
+
+    // Certifications grid (subtle fast stagger per row)
+    registerGroup("#certifications .cert-mini-card", 45, 270, false);
+
+    // Contact
+    registerGroup("#contact .contact-form", 0, 0, false);
+    registerGroup("#contact .contact-info", 120, 120, false);
+
+    // Secondary pages (projects.html & project-detail.html)
+    registerGroup(".page-hero .container", 0, 0, false);
+    registerGroup(".filter-toolbar", 80, 80, false);
+    registerGroup(".archive-card", 60, 240, false);
+    registerGroup(".detail-header", 0, 0, false);
+    registerGroup(".detail-visual", 100, 100, true);
+    registerGroup(".case-block", 80, 240, false);
+
+    if (!scrollTargets.length) return;
+
+    const observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            revealElement(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -50px 0px",
+      },
+    );
+
+    scrollTargets.forEach(function (el) {
+      observer.observe(el);
+    });
+  }
+
   /* ---------- Initialize ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     initMobileNav();
     initScrollSpy();
     initHeroRotator();
+    initHeroStats();
     initCopyEmail();
     initContactForm();
     initExperienceList();
@@ -903,5 +1018,6 @@
     initFeaturedProjects();
     initProjectsArchive();
     initProjectDetail();
+    initScrollReveal();
   });
 })();
