@@ -551,6 +551,10 @@ button {
     grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
     gap: 56px;
   }
+
+  .hero-portrait-frame {
+    margin-block: -18px;
+  }
 }
 
 .hero-headline {
@@ -630,23 +634,45 @@ button {
   gap: 12px;
 }
 
-/* Figma Portrait Frame */
+/* Modern Circular Portrait Frame */
 .hero-portrait-frame {
   position: relative;
-  background-color: var(--portrait-bg);
-  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border-radius: 50%;
+  padding: 5px;
+  border: 1.5px solid rgba(211, 233, 122, 0.65);
+  box-shadow:
+    0 0 0 6px rgba(211, 233, 122, 0.06),
+    0 18px 40px rgba(0, 0, 0, 0.45);
   overflow: hidden;
-  aspect-ratio: 4 / 5;
-  max-width: 520px;
-  width: 100%;
+  aspect-ratio: 1 / 1;
+  width: clamp(260px, 32vw, 420px);
   margin-inline: auto;
+  transition:
+    transform var(--transition-med),
+    border-color var(--transition-med),
+    box-shadow var(--transition-med);
+}
+
+.hero-portrait-frame:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 8px rgba(211, 233, 122, 0.12),
+    0 22px 48px rgba(0, 0, 0, 0.55);
 }
 
 .hero-portrait-frame img {
   width: 100%;
   height: 100%;
+  border-radius: 50%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 20%;
+  transition: transform var(--transition-med);
+}
+
+.hero-portrait-frame:hover img {
+  transform: scale(1.04);
 }
 
 /* ---------- About & Core Capabilities (PRD 3.3) ---------- */

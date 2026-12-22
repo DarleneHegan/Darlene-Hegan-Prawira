@@ -330,31 +330,40 @@ window.PROJECTS_DATA = [
     },
   },
   {
-    id: "idcamp-ml-capstone",
+    id: "garbage-classification-mobilenetv2",
     title: "Garbage Classification with MobileNetV2",
     featured: false,
     categories: ["AI/ML"],
     awardBadge: "",
     year: "2025",
-    role: "Machine Learning Learner",
-    image: "",
-    imageAlt: "IDCamp Machine Learning Capstone preview",
+    role: "AI / Machine Learning Engineer",
+    image: "images_porto/garbageCV.png",
+    imageAlt: "Garbage Classification with MobileNetV2 preview",
+    githubUrl:
+      "https://github.com/DarleneHegan/Garbage-Classification-with-MobileNetV2",
     summary:
-      "Built an end-to-end Python data preprocessing and supervised machine learning workflow as part of the Dicoding IDCamp Data Analysis and Machine Learning certification track.",
-    techStack: ["Python", "Pandas", "NumPy", "Scikit-Learn"],
-    visualHighlight: "Python ML Pipeline",
+      "Built a deep learning image classification model using MobileNetV2 transfer learning and 5-phase fine-tuning to recognize 12 garbage categories, achieving ~95.0% test accuracy and exporting to SavedModel, TFLite, and TensorFlow.js.",
+    techStack: [
+      "Python",
+      "TensorFlow",
+      "Keras",
+      "MobileNetV2",
+      "TFLite",
+      "TensorFlow.js",
+    ],
+    visualHighlight: "~95.0% Test Accuracy · 12 Classes",
     visualCaption:
-      "Exploratory data analysis, feature preprocessing, model training, and evaluation.",
+      "MobileNetV2 transfer learning with 5-phase fine-tuning, exported to TFLite and TensorFlow.js.",
     ndaProtected: false,
     caseStudy: {
       problem:
-        "Raw tabular datasets contained missing values, skewed distributions, and mixed feature scales that degraded baseline model accuracy.",
+        "Manual waste sorting across diverse categories is error-prone and hard to scale, while the 12-class Kaggle Garbage Classification dataset contains heterogeneous image resolutions and class imbalances across battery, biological, glass variants, cardboard, clothes, metal, paper, plastic, shoes, and trash.",
       approach:
-        "Performed exploratory data analysis with Pandas and NumPy, applied structured cleaning and feature scaling pipelines, and evaluated candidate supervised models.",
+        "Audited image resolutions and class distribution, resized inputs to 224x224 pixels with data augmentation, applied ImageNet-pretrained MobileNetV2 transfer learning, and ran 5-phase gradual fine-tuning (down to 1e-5 learning rate with Adam, Learning Rate Scheduler, and batch size 8), followed by multi-format model export and external image inference testing.",
       artifacts:
-        "Reproducible Python notebook covering EDA, preprocessing pipeline, model comparison, and evaluation metrics.",
+        "End-to-end Jupyter Notebook pipeline, trained MobileNetV2 SavedModel, converted TFLite (Android/iOS) and TensorFlow.js (web browser) models, plus external URL and Google Drive inference tests.",
       impact:
-        "Completed the Dicoding IDCamp Data Analysis and Machine Learning certification requirements with verified passing evaluations.",
+        "Achieved ~98.0% training accuracy, ~94.7% validation accuracy, and ~95.0% testing accuracy across 12 waste classes, delivering lightweight deployment-ready models for mobile and web platforms.",
     },
   },
   {
@@ -365,7 +374,7 @@ window.PROJECTS_DATA = [
     awardBadge: "",
     year: "2025",
     role: "Data Analyst",
-    image: "",
+    image: "images_porto/uberanalytics.png",
     imageAlt: "Uber Data Analytic and Power BI Dashboard preview",
     githubUrl:
       "https://github.com/DarleneHegan/Uber-Data-Analytic-and-Dashboard",
@@ -397,26 +406,26 @@ window.PROJECTS_DATA = [
     awardBadge: "",
     year: "2026",
     role: "Data Scientist",
-    image: "",
+    image: "images_porto/financialrisk.png",
     imageAlt: "Financial Risk for Loan Approval classification model preview",
     githubUrl:
       "https://github.com/DarleneHegan/Financial-Risk-for-Loan-Approval",
     summary:
-      "Built a CatBoost classification model to predict loan approval risk and minimize financial losses, achieving 96% overall accuracy and 93% risk-detection recall while isolating the top 5 credit approval drivers.",
-    techStack: ["Python", "CatBoost", "Google Colab"],
+      "Built a CatBoost classification model to predict loan approval risk and minimize default losses, achieving 96% overall accuracy and 93% risk-detection recall while isolating the top 5 credit approval drivers.",
+    techStack: ["Python", "CatBoost", "Scikit-Learn", "Pandas", "NumPy"],
     visualHighlight: "96% Accuracy · 93% Recall",
     visualCaption:
       "CatBoost credit risk classifier with leakage-free feature engineering and risk factor analysis.",
     ndaProtected: false,
     caseStudy: {
       problem:
-        "Inconsistent manual credit evaluations expose lenders to preventable default losses when high-risk loan applicants are approved without systematic risk scoring.",
+        "Inconsistent credit evaluations expose financial institutions to preventable default losses when high-risk loan applicants are approved without systematic risk scoring.",
       approach:
-        "Executed a 7-step ML workflow on historical loan application data: 80/20 train-test split, exploratory data analysis, feature engineering (cleaning, categorical encoding, and data-leakage removal), and CatBoost Classifier training to predict LoanApproved (1 Approved, 0 Rejected).",
+        "Executed a 6-step ML workflow on historical loan application data: data gathering, 80/20 train-test split, exploratory data analysis, feature engineering (cleaning, categorical encoding, and data-leakage removal), CatBoost Classifier training to predict LoanApproved (1 Approved, 0 Rejected), and multi-metric evaluation.",
       artifacts:
-        "End-to-end Google Colab notebook, leakage-free feature pipeline, optimized CatBoost classification model, and feature-importance breakdown.",
+        "End-to-end Jupyter Notebook, leakage-free feature pipeline, optimized CatBoost classification model, and feature-importance analysis.",
       impact:
-        "Achieved 96% Overall Accuracy, 93% Recall (catching 93% of high-risk applicants), 90% Precision, and 91% F1-Score, identifying Debt-to-Income Ratio, Interest Rate, Monthly Income, Net Worth, and Credit History Length as the top 5 approval drivers.",
+        "Achieved 96% Overall Accuracy, 93% Recall (capturing 93% of high-risk applicants), 90% Precision, and 91% F1-Score, identifying Debt-to-Income Ratio, Interest Rate, Monthly Income, Net Worth, and Length of Credit History as the top 5 approval drivers.",
     },
   },
   {
@@ -427,25 +436,27 @@ window.PROJECTS_DATA = [
     awardBadge: "",
     year: "2026",
     role: "Data Analyst",
-    image: "",
+    image: "images_porto/supermarket.png",
     imageAlt: "Supermarket Sales Performance Excel Dashboard preview",
-    githubUrl: "https://github.com/DarleneHegan",
+    githubUrl: "https://github.com/DarleneHegan/Supermarket-Store-Analysis",
+    dashboardUrl:
+      "https://1drv.ms/x/c/52a6f88841ec3419/IQDDvKbyjzMXSZDOWVMSr-PXATn7Tz4U-srFwkynUy58A2U?e=mQ1EjQ",
     summary:
-      "Analyzed 1,000+ supermarket transactions across three branches (Yangon, Naypyitaw, Mandalay) in Microsoft Excel, transforming raw sales logs into an interactive Pivot Chart and Slicer dashboard for revenue and peak-hour tracking.",
+      "Conducted an end-to-end analysis of 1,000 supermarket transactions across three branches (Yangon, Naypyitaw, Mandalay) in Microsoft Excel, transforming raw sales logs into an interactive KPI, Pivot Chart, and Slicer dashboard.",
     techStack: ["Microsoft Excel", "Pivot Tables", "Pivot Charts", "Slicers"],
-    visualHighlight: "1,000+ Transactions · 3 Branches",
+    visualHighlight: "1,000 Transactions · 3 Branches",
     visualCaption:
-      "Interactive Excel dashboard monitoring revenue, gross income, peak hours, and product lines.",
+      "Interactive Excel dashboard monitoring revenue, gross income, customer behavior, and product lines.",
     ndaProtected: false,
     caseStudy: {
       problem:
-        "Raw supermarket transaction logs across three branches (Yangon, Naypyitaw, Mandalay) had inconsistent currency and margin formatting and lacked a consolidated view of peak shopping hours, product line profitability, and customer ratings.",
+        "Raw supermarket transaction logs across three branches (Yangon, Naypyitaw, Mandalay) lacked standardized currency, date, and margin formatting and offered no unified view of branch financial performance, Member vs. Normal shopping behavior, or profitable product lines.",
       approach:
-        "Standardized USD currency fields and calibrated Gross Margin (4.76%), transformed operational timestamps into rounded hours for peak-hour analysis, aggregated Total Revenue, Gross Income, and customer metrics via Pivot Tables, and linked Line, Bar, and Donut Pivot Charts with dynamic Slicers (Report Connections).",
+        "Cleaned missing values, standardized currency and date formats, converted transaction timestamps into rounded hours and calibrated Gross Margin (4.76%), aggregated sales, gross income, and customer ratings via Pivot Tables, and built an interactive dashboard combining KPI Cards, Line/Bar/Donut Pivot Charts, and connected Slicers.",
       artifacts:
-        "Cleaned Excel dataset (Kaggle Supermarket Sales Dataset), multi-table Pivot aggregation sheets, and an interactive Supermarket Sales Performance Dashboard.",
+        "Cleaned Kaggle Supermarket Sales Excel workbook, multi-dimensional Pivot aggregation sheets, and an interactive Supermarket Store Analysis Dashboard.",
       impact:
-        "Enabled real-time monitoring of branch financial performance, customer satisfaction ratings, peak operational hours, and top-performing product lines to support data-driven retail decisions.",
+        "Enabled real-time monitoring of branch revenue trends, customer satisfaction ratings, Member vs. Normal purchase patterns, and top-performing product lines to support data-driven retail decisions.",
     },
   },
 ];

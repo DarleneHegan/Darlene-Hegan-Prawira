@@ -49,13 +49,12 @@ window.EXPERIENCE_DATA = [
   {
     categories: ["Organization"],
     role: "Education Content",
-    company: "Data Science Club",
+    company: "Data Science Club Binus University",
     period: "Nov 2025 - Present",
     image: "images_exp/Education-Content.jpg",
     imageAlt: "Documentation during internship at PT Bank CIMB Niaga Tbk",
     bullets: [
-      "Conducted ethnographic and time-motion studies across 50+ operational activities in 5 IT Infrastructure & Operations units, uncovering an average productivity rate of 110.9% and identifying 3 overworked units (>110%).",
-      "Served as the analytical liaison between Operations and IT teams to formulate business requirements, standardize operational governance, and design internal dashboard and web application solutions.",
+      "Created educational video series on Python Fundamentals and Python for Data Analysis to support member upskilling in programming and data analytics.",
     ],
   },
 ];
